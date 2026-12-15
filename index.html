@@ -35,7 +35,7 @@ footer{text-align:center;border-top:1px solid #172716;padding:20px;color:#657460
  <div class="topline"><div><div class="step"><b>3</b> الشات يجاوب على الأسئلة</div><h1>لوحة الأسئلة</h1><div class="muted">اختر الفئة وقيمة السؤال لعرضه على الجميع.</div></div><span class="stream-name" id="gameChannel">KICK</span></div>
  <div class="game-layout"><div class="game-main panel"><div class="board" id="board"></div><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:13px"><span class="muted">الأسئلة المستخدمة تختفي بعد اللعب.</span><button class="sub-btn" id="backCategories">تغيير الفئات</button></div></div>
  <aside class="side">
-  <section class="panel side-panel"><div class="side-head"><h3>المشاركين</h3><span class="live-pill">قائمة تجريبية</span></div><div class="muted" style="margin:0 0 9px">أضف مشاركين يدوياً لمحاكاة دخول الشات.</div><form class="chat-entry" id="participantForm"><input class="chat-input" id="participantName" maxlength="24" placeholder="اسم المشارك"><button type="submit">دخول</button></form><div class="people" id="people" style="margin-top:10px"></div></section>
+  <section class="panel side-panel"><div class="side-head"><h3>المشاركين</h3><span class="live-pill">قائمة تجريبية</span></div><div class="muted" style="margin:0 0 9px">أضف مشاركين يدوياً لمحاكاة دخول الشات.</div><form class="chat-entry" id="participantForm"><input class="chat-input" id="participantName" maxlength="24" placeholder="اسم المشارك"><button type="submit">دخول</button></form><div class="people" id="people" style="margin-top:10px"></div><div class="muted" style="margin-top:10px">المشارك الذي يحصل على النقاط</div><select id="activePlayer" class="chat-input" aria-label="المشارك المحدد"></select></section>
   <section class="panel side-panel chat-panel"><div class="side-head"><h3>الشات المباشر</h3><span class="live-pill">محاكاة</span></div><div class="chat-log" id="chatLog"><div class="chat-msg">رسائل الشات التجريبية تظهر هنا.</div></div><form class="chat-entry" id="chatForm"><input class="chat-input" id="chatText" maxlength="100" placeholder="اكتب إجابة تجريبية"><button type="submit">إرسال</button></form></section>
   <section class="panel side-panel"><div class="side-head"><h3>ترتيب النقاط</h3><span class="live-pill">SCORES</span></div><div class="score-list" id="scores"></div></section>
  </aside></div>
@@ -67,13 +67,11 @@ const categoryData=[
  {id:"nwa",name:"أسئلة العصابة NWA",qs:[
   ["مين البوس المذكور بقائمة القيادة؟",["كاسبر باتريونس","انزو سلفاتور","ايريك سلفاتور","باتريك كلارك"],0],
   ["مين العضو اللي شال تسعة بفايت البلس؟",["ستارك","باسل","معاذ","فالكون"],1],
-  ["شو اسم أول مقر للعصابة ووين كان؟",["فاميليا جنوب","فاميليا غرب","فاميليا شرق","فاميليا شمال"],0]]}
-];
-const extraNwa=[
- ["اذكر اسم أحد الكوبوس.",["انزو سلفاتور","ستارك","باسل","فالكون"],0],
- ["اذكر اسم أحد الكوبوس.",["ايريك سلفاتور","معاذ","حودا","هيسوكا"],0],
- ["اذكر اسم أحد الكوبوس.",["باتريك كلارك","زعيتر","نايف","ريان"],0],
- ["شو أبرز إنجاز حققته NWA؟",["الفوز على جميع عصابات ريسبكت","الفوز ببطولة فردية","افتتاح أول مقر","تغيير اسم العصابة"],0]
+  ["شو اسم أول مقر للعصابة ووين كان؟",["فاميليا جنوب","فاميليا غرب","فاميليا شرق","فاميليا شمال"],0],
+  ["اذكر اسم أحد الكوبوس.",["انزو سلفاتور","ستارك","باسل","فالكون"],0],
+  ["اذكر اسم أحد الكوبوس.",["ايريك سلفاتور","معاذ","حودا","هيسوكا"],0],
+  ["اذكر اسم أحد الكوبوس.",["باتريك كلارك","زعيتر","نايف","ريان"],0],
+  ["شو أبرز إنجاز حققته NWA؟",["الفوز على جميع عصابات ريسبكت","الفوز ببطولة فردية","افتتاح أول مقر","تغيير اسم العصابة"],0]]}
 ];
 const state={channel:"",selected:[],players:[],used:[],activeQuestion:null};
 const $=id=>document.getElementById(id);
@@ -88,12 +86,13 @@ function renderPicker(){
 function renderBoard(){
  const host=$("board");host.innerHTML="";
  state.selected.forEach(id=>{const cat=categoryData.find(c=>c.id===id);const col=document.createElement("div");col.className="board-col";const title=document.createElement("div");title.className="board-title";title.textContent=cat.name;col.appendChild(title);
- [200,400,600].forEach((points,i)=>{const b=document.createElement("button");b.type="button";b.className="tile";const key=id+"-"+i;b.textContent=points;b.disabled=state.used.includes(key);b.addEventListener("click",()=>openQuestion(cat,i,points,key));col.appendChild(b);});host.appendChild(col);});
+ (cat.id==="nwa"?cat.qs.map((_,i)=>(i+1)*200):[200,400,600]).forEach((points,i)=>{const b=document.createElement("button");b.type="button";b.className="tile";const key=id+"-"+i;b.textContent=points;b.disabled=state.used.includes(key);b.addEventListener("click",()=>openQuestion(cat,i,points,key));col.appendChild(b);});host.appendChild(col);});
  renderPeople();
 }
 function renderPeople(){
  $("people").innerHTML=state.players.length?state.players.map(p=>'<div class="person"><strong>'+escapeHtml(p.name)+'</strong><em>'+p.score+' نقطة</em></div>').join(""):'<div class="empty">بانتظار دخول المشاركين للشات.</div>';
  $("scores").innerHTML=state.players.length?[...state.players].sort((a,b)=>b.score-a.score).map((p,i)=>'<div class="score-row"><span>'+(i+1)+'. '+escapeHtml(p.name)+'</span><b>'+p.score+'</b></div>').join(""):'<div class="empty">الترتيب يظهر بعد دخول المشاركين.</div>';
+ const sel=$("activePlayer");if(sel){const old=sel.value;sel.innerHTML=state.players.map(p=>'<option value="'+escapeHtml(p.name)+'">'+escapeHtml(p.name)+'</option>').join("");if(state.players.some(p=>p.name===old))sel.value=old;}
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function openQuestion(cat,i,points,key){
@@ -107,7 +106,7 @@ function openQuestion(cat,i,points,key){
 function answerQuestion(idx){
  const a=state.activeQuestion;if(!a||a.answered)return;a.answered=true;
  const buttons=[...document.querySelectorAll(".answer")];buttons.forEach((b,i)=>{b.disabled=true;if(i===a.q[2])b.classList.add("correct");else if(i===idx)b.classList.add("wrong");});
- if(idx===a.q[2]){$("qNote").textContent="إجابة صحيحة! تمت إضافة "+a.points+" نقطة للمشارك المحدد في قائمة الشات التجريبية.";}
+ if(idx===a.q[2]){const selected=$("activePlayer").value;const player=state.players.find(p=>p.name===selected);if(player)player.score+=a.points;$("qNote").textContent=player?"إجابة صحيحة! +"+a.points+" نقطة لـ "+player.name+".":"إجابة صحيحة! أضف مشاركاً لاحتساب النقاط.";save();}
  else $("qNote").textContent="الإجابة الصحيحة: "+a.q[1][a.q[2]]+".";
  state.used.push(a.key);save();renderBoard();$("closeQuestion").hidden=false;
 }
@@ -117,6 +116,7 @@ $("connectForm").addEventListener("submit",e=>{e.preventDefault();const n=$("cha
 $("buildBoard").addEventListener("click",()=>{if(state.selected.length!==6)return;renderBoard();showScreen("game");});
 $("backCategories").addEventListener("click",()=>showScreen("choose"));
 $("participantForm").addEventListener("submit",e=>{e.preventDefault();const name=$("participantName").value.trim();if(!name)return;if(!state.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))state.players.push({name,score:0});$("participantName").value="";save();renderPeople();addChatMessage(name,"دخل الجولة");});
+$("activePlayer").addEventListener("change",()=>renderPeople());
 function addChatMessage(name,msg){const el=document.createElement("div");el.className="chat-msg";const b=document.createElement("b");b.textContent=name;el.append(b,document.createTextNode(msg));$("chatLog").appendChild(el);$("chatLog").scrollTop=$("chatLog").scrollHeight;}
 $("chatForm").addEventListener("submit",e=>{e.preventDefault();const msg=$("chatText").value.trim();if(!msg)return;addChatMessage("مشارك",msg);$("chatText").value="";});
 load();renderPeople();
