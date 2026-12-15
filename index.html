@@ -194,7 +194,7 @@ body.intro-active{overflow:hidden}
     <p class="intro-subtitle">استعد للتحدّي</p>
     <div class="intro-loading"><span>LOADING EXPERIENCE</span><i></i><i></i><i></i></div>
   </div>
-  <button class="intro-skip" id="skipIntro" type="button">تخطي المقدمة</button>
+  <button class="intro-skip" id="skipIntro" type="button">اضغط Space للمتابعة</button>
 </div>
 
 <div class="shell">
@@ -356,7 +356,6 @@ body.intro-active{overflow:hidden}
       closeIntro();
     }
   });
-  window.setTimeout(closeIntro, 12000);
   const modal = $("connectModal");
   const mainInput = $("kickUsername");
   const modalInput = $("modalKickUsername");
