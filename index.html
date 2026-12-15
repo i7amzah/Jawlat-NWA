@@ -1,123 +1,370 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050805">
-<title>جولة NWA | العب مع شات Kick</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0c">
+<meta name="description" content="جولة NWA — منصة جولات ومسابقات تفاعلية مرتبطة بمجتمع NWA.">
+<meta property="og:title" content="جولة NWA">
+<meta property="og:description" content="منصة جولات ومسابقات NWA">
+<meta property="og:image" content="https://i7amzah.github.io/NWA-Respect/intro-logo.png.jpg">
+<link rel="icon" href="https://i7amzah.github.io/NWA-Respect/nwa-favicon.webp" type="image/webp">
+<title>جولة NWA | منصة المسابقات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050805;--panel:#0b120b;--panel2:#101a10;--line:#203820;--green:#48ff18;--green2:#1bc900;--white:#f2fff0;--muted:#91a18e}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#143111 0,transparent 48%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}header{height:70px;border-bottom:1px solid #183018;background:#050805ed;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,5vw,68px);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.brand{display:flex;align-items:center;gap:10px;font-weight:900}.logo{width:39px;height:39px;border:1px solid #45e91b;border-radius:11px;color:var(--green);display:grid;place-items:center;font-size:12px;box-shadow:0 0 18px #36fa1725}.brand small{display:block;font-size:9px;color:#91a18e;letter-spacing:2px;margin-top:4px}.live-status{font-size:10px;color:#c6d9c1;border:1px solid #254322;padding:8px 12px;border-radius:30px}.live-status i{display:inline-block;width:7px;height:7px;background:#ffb52b;border-radius:50%;margin-left:7px}
-main{width:min(1200px,94%);margin:auto;padding:36px 0 60px}.screen{display:none}.screen.active{display:block}.center{text-align:center}.hero{min-height:calc(100vh - 165px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 12px}.hero-mark{width:86px;height:86px;border:1px solid #43ed17;border-radius:25px;display:grid;place-items:center;color:var(--green);font-weight:1000;font-size:24px;box-shadow:0 0 50px #36fa1730;margin-bottom:25px;background:linear-gradient(145deg,#142314,#080d08)}.eyebrow{color:var(--green);font-size:10px;letter-spacing:4px;margin-bottom:14px}.hero h1{font-size:clamp(38px,7vw,76px);margin:0;font-weight:1000;line-height:1.15}.hero h1 span{color:var(--green);text-shadow:0 0 24px #3cff2b44}.hero p{color:#a5b5a1;font-size:13px;line-height:2;margin:15px 0 27px}.main-btn{background:var(--green);color:#061004;border:0;border-radius:9px;padding:14px 30px;font-weight:1000;box-shadow:0 0 24px #43ff1b3b;transition:.18s}.main-btn:hover{background:#7aff53;transform:translateY(-2px)}.sub-btn{background:#111a11;border:1px solid #31502e;color:#dff5dc;border-radius:9px;padding:12px 17px;font-weight:700}.tiny{font-size:10px;color:#71816d;margin-top:16px}
-.panel{background:linear-gradient(145deg,#0e180e,#080d08);border:1px solid #1f3a1e;border-radius:15px;padding:20px;box-shadow:0 15px 40px #0005}.panel h2{font-size:17px;margin:0}.muted{font-size:11px;color:var(--muted);line-height:1.8;margin-top:6px}.step{display:inline-flex;align-items:center;gap:7px;border:1px solid #35632e;color:#dffbd8;border-radius:30px;padding:6px 12px;font-size:10px;margin-bottom:17px}.step b{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#071006}
-.connect-layout{max-width:740px;margin:35px auto}.connect-layout h1{font-size:29px;margin:0 0 9px}.connect-layout p{color:var(--muted);font-size:12px;line-height:1.8}.field{margin-top:20px}.field label{display:block;font-size:11px;color:#d2e4ce;margin-bottom:9px}.field input,.chat-input{width:100%;background:#050905;border:1px solid #2a4826;border-radius:9px;padding:14px;color:white;outline:none}.field input:focus,.chat-input:focus{border-color:var(--green);box-shadow:0 0 0 3px #4dff1918}.field .main-btn{margin-top:12px;width:100%}.note{border-right:3px solid var(--green);padding:8px 12px;background:#101b10;color:#9eae99;font-size:10px;line-height:1.9;margin-top:15px}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.topline h1{font-size:clamp(22px,4vw,32px);margin:0}.stream-name{font-size:10px;color:var(--green);border:1px solid #2b5326;padding:8px 11px;border-radius:30px}
-.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:19px}.cat{background:#0a110a;border:1px solid #294427;color:#f0ffed;border-radius:12px;min-height:82px;padding:15px;text-align:center;font-weight:800}.cat small{display:block;color:#81947c;font-size:9px;margin-top:7px}.cat.selected{border-color:var(--green);background:#10240e;box-shadow:inset 0 0 0 1px #47ff1833,0 0 20px #39ff1717}.cat.selected:after{content:"✓ محددة";display:block;color:var(--green);font-size:9px;margin-top:8px}.category-actions{display:flex;justify-content:space-between;align-items:center;margin-top:17px;gap:10px}.category-actions span{font-size:10px;color:var(--muted)}
-.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:14px;align-items:start}.game-main{min-width:0}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.board-col{border:1px solid #244222;background:#080e08;border-radius:10px;overflow:hidden}.board-title{padding:12px 5px;text-align:center;font-size:11px;font-weight:900;background:#102010;border-bottom:1px solid #274a23}.tile{width:100%;height:68px;background:linear-gradient(145deg,#101d10,#0b130b);border:0;border-bottom:1px solid #1c351a;color:var(--green);font-size:19px;font-weight:1000;text-shadow:0 0 12px #4dff1855}.tile:last-child{border-bottom:0}.tile:hover:not(:disabled){background:#193016}.tile:disabled{color:#40543c;text-decoration:line-through;cursor:default;background:#090e09}
-.side{display:grid;gap:12px}.side-panel{padding:15px}.side-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.side-head h3{font-size:13px;margin:0}.live-pill{font-size:9px;color:var(--green);border:1px solid #285125;border-radius:20px;padding:5px 8px}.people{display:grid;gap:7px}.person{display:flex;align-items:center;justify-content:space-between;background:#0b120b;border:1px solid #1c321a;border-radius:7px;padding:8px 9px;font-size:10px}.person strong{color:#dff8d8}.person em{font-style:normal;color:var(--green);font-weight:900}.empty{color:#71816d;font-size:10px;text-align:center;padding:17px 4px;line-height:1.8}.chat-log{height:185px;overflow:auto;display:flex;flex-direction:column;gap:7px;padding:4px 0}.chat-msg{font-size:10px;line-height:1.7;color:#a9b9a5;overflow-wrap:anywhere}.chat-msg b{color:var(--green);margin-left:5px}.chat-entry{display:grid;grid-template-columns:1fr auto;gap:6px}.chat-entry button{background:#172b14;border:1px solid #31582a;color:var(--green);border-radius:7px;padding:0 11px;font-size:10px}.chat-input{padding:10px;font-size:10px}.score-list{display:grid;gap:6px}.score-row{display:flex;justify-content:space-between;background:#0a110a;padding:8px;border-radius:7px;font-size:10px}.score-row b{color:var(--green)}
-.question-modal{position:fixed;inset:0;background:#000d;z-index:20;display:none;align-items:center;justify-content:center;padding:15px}.question-modal.show{display:flex}.question-card{width:min(620px,100%);border:1px solid #4c9b39;background:linear-gradient(145deg,#101c0f,#060a06);border-radius:16px;padding:23px;box-shadow:0 0 60px #36ff1c24}.qtop{display:flex;justify-content:space-between;align-items:center;color:var(--green);font-size:11px}.qvalue{border:1px solid #38632e;padding:7px 10px;border-radius:20px}.question-text{font-size:clamp(19px,3vw,27px);font-weight:900;line-height:1.8;text-align:center;margin:26px 0}.answer-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.answer{background:#101a10;border:1px solid #294827;color:#efffed;border-radius:8px;padding:12px;font-size:11px}.answer.correct{border-color:var(--green);background:#173713;color:var(--green)}.answer.wrong{border-color:#a44b4b;background:#311414}.answer:disabled{opacity:.8}.modal-note{text-align:center;color:#b8cbb3;font-size:11px;line-height:1.8;min-height:38px;margin-top:13px}.modal-actions{display:flex;justify-content:center;margin-top:9px}
-footer{text-align:center;border-top:1px solid #172716;padding:20px;color:#657460;font-size:9px}
-@media(max-width:850px){.game-layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .chat-panel{grid-column:1/-1}}
-@media(max-width:600px){main{padding-top:25px}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.board{gap:5px}.tile{height:58px;font-size:16px}.board-title{font-size:9px;padding:10px 3px}.side{display:flex;flex-direction:column}.topline{align-items:flex-start;flex-direction:column}.category-actions{flex-wrap:wrap}.answer-list{grid-template-columns:1fr}.question-card{padding:17px}}
-</style></head>
+:root{color-scheme:dark;--bg:#090a0c;--panel:#111418;--panel2:#171b20;--line:#2b3036;--silver:#c2c8ce;--white:#f4f5f6;--muted:#89929b;--soft:#20262c;--green:#49bd78}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:radial-gradient(ellipse at 70% 0%,#434b5417,transparent 32%),var(--bg);color:var(--white);font-family:"Cairo",Tahoma,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.shell{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:238px;padding:23px 17px;background:linear-gradient(180deg,#15191e 0%,#0d1013 100%);border-right:1px solid #c2c8ce1b;display:flex;flex-direction:column;z-index:10}
+.brand{display:flex;align-items:center;gap:12px;padding:7px 8px 22px;border-bottom:1px solid #ffffff12}
+.brand img{width:54px;height:54px;object-fit:contain;border-radius:10px;background:#0a0c0e;border:1px solid #ffffff1a}
+.brand-copy{min-width:0}
+.brand-copy strong{display:block;font-size:17px;font-weight:900;letter-spacing:.2px}
+.brand-copy span{display:block;color:#8e98a1;font:700 9px Arial,sans-serif;letter-spacing:2.4px;margin-top:4px;direction:ltr;text-align:right}
+.nav-caption{color:#68727b;font-size:10px;font-weight:800;margin:24px 12px 9px}
+.nav{display:grid;gap:5px}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;color:#aeb6bd;font-size:12px;font-weight:700;border:1px solid transparent;transition:.2s}
+.nav a:hover,.nav a.active{color:#f4f5f6;background:#ffffff0b;border-color:#c2c8ce24}
+.nav a.active{box-shadow:inset -3px 0 0 var(--silver)}
+.nav-ico{width:28px;height:28px;display:grid;place-items:center;border:1px solid #ffffff17;border-radius:7px;color:#bfc6cc;font-size:12px}
+.side-bottom{margin-top:auto;border-top:1px solid #ffffff12;padding:16px 8px 3px}
+.status-line{display:flex;align-items:center;gap:9px;color:#9ba5ad;font-size:10px}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#7c858d;box-shadow:0 0 0 4px #87919a16}
+.side-bottom small{display:block;color:#66717a;font-size:9px;margin-top:8px;line-height:1.8}
+.main{margin-right:238px;min-height:100vh}
+.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,54px);border-bottom:1px solid #ffffff12;background:#090b0de8;backdrop-filter:blur(16px);position:sticky;top:0;z-index:8}
+.breadcrumb{font-size:11px;color:#84909a}
+.breadcrumb strong{color:#e8ebed;margin-right:6px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff1c;background:#ffffff05;border-radius:30px;padding:8px 12px;color:#aeb7be;font-size:10px}
+.pill .status-dot{width:6px;height:6px;box-shadow:none}
+.btn{border:1px solid #d3d8dc;background:var(--silver);color:#0b0d0f;border-radius:7px;padding:10px 17px;font-size:11px;font-weight:900;transition:.2s}
+.btn:hover{background:#f1f3f5;transform:translateY(-1px);box-shadow:0 8px 22px #0005}
+.btn-secondary{background:#ffffff07;border-color:#ffffff29;color:#e9edef}
+.btn-secondary:hover{background:#ffffff12;color:white}
+.mobile-brand{display:none}
+.content{max-width:1440px;margin:0 auto;padding:32px clamp(20px,4vw,54px) 70px}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(230px,.75fr);align-items:center;gap:20px;min-height:290px;padding:35px 38px;border:1px solid #c2c8ce2a;border-radius:15px;background:radial-gradient(ellipse at 78% 50%,#929ca51b,transparent 34%),linear-gradient(125deg,#1b2025 0%,#101417 54%,#0d1012 100%);box-shadow:0 22px 58px #0004}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff08 48%,transparent 75%);opacity:.75}
+.hero-copy,.hero-art{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:6px 10px;border:1px solid #c2c8ce30;border-radius:4px;color:#b9c1c8;font-size:9px;font-weight:800;letter-spacing:1.6px}
+.eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:#dce1e5;box-shadow:0 0 11px #c2c8ce88}
+.hero h1{font-size:clamp(32px,4.1vw,54px);line-height:1.25;margin:16px 0 8px;font-weight:900}
+.hero h1 span{color:var(--silver)}
+.hero p{max-width:620px;color:#aab3ba;font-size:12px;line-height:2.1;margin:0 0 22px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:9px}
+.hero-art{display:flex;justify-content:center;align-items:center;min-height:190px}
+.hero-art img{width:min(230px,80%);max-height:205px;object-fit:contain;filter:drop-shadow(0 16px 35px #000b);border-radius:12px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:17px 0 26px}
+.metric{display:flex;align-items:center;gap:13px;padding:15px 17px;border:1px solid #ffffff16;border-radius:10px;background:linear-gradient(145deg,#151a1e,#101316)}
+.metric-icon{width:38px;height:38px;flex:0 0 38px;border-radius:9px;display:grid;place-items:center;background:#ffffff0b;border:1px solid #ffffff18;color:#c9d0d5;font-weight:900}
+.metric label{display:block;color:#7f8a93;font-size:9px;margin-bottom:3px}
+.metric strong{display:block;color:#e8ecef;font-size:13px;font-weight:800}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:30px 0 14px}
+.section-head h2{font-size:19px;margin:0;font-weight:900}
+.section-head p{font-size:10px;color:#7e8992;margin:5px 0 0}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px;align-items:start}
+.card{border:1px solid #ffffff18;border-radius:11px;background:linear-gradient(145deg,#151a1e,#101316);box-shadow:0 14px 36px #0003}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;border-bottom:1px solid #ffffff12}
+.card-head h3{font-size:12px;margin:0;font-weight:900}
+.card-head span{color:#84909a;font-size:9px}
+.kick-form{padding:18px}
+.kick-form label{display:block;color:#abb4bb;font-size:10px;font-weight:800;margin-bottom:8px}
+.input-row{display:flex;gap:8px}
+.input{width:100%;min-width:0;background:#090c0e;border:1px solid #343c43;border-radius:7px;padding:11px 12px;color:#f4f5f6;font-size:11px;outline:none;direction:ltr;text-align:left}
+.input:focus{border-color:#c2c8ce;box-shadow:0 0 0 3px #c2c8ce12}
+.input::placeholder{color:#67727b}
+.kick-form .btn{white-space:nowrap}
+.form-note{margin:10px 0 0;color:#74808a;font-size:9px;line-height:1.9}
+.form-message{margin-top:12px;padding:10px 11px;border:1px solid #b58b3b44;border-radius:7px;background:#b58b3b0d;color:#d5bd8a;font-size:10px;line-height:1.8;display:none}
+.form-message.show{display:block}
+.stream-preview{padding:16px 18px;display:flex;align-items:center;gap:13px}
+.stream-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:10px;background:linear-gradient(145deg,#30383f,#15191d);display:grid;place-items:center;border:1px solid #ffffff20;color:#c9d0d5;font-size:15px;font-weight:900}
+.stream-info{min-width:0;flex:1}
+.stream-info strong{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stream-info small{display:block;color:#7d8992;font-size:9px;margin-top:4px}
+.stream-state{font-size:9px;color:#9ca6ad;border:1px solid #ffffff1b;border-radius:30px;padding:5px 8px;white-space:nowrap}
+.board-card{overflow:hidden}
+.board-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid #ffffff12}
+.board-toolbar strong{font-size:11px}
+.board-toolbar span{font-size:9px;color:#7c8790}
+.board-empty{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px}
+.board-empty-mark{width:54px;height:54px;display:grid;place-items:center;border:1px solid #ffffff24;border-radius:13px;background:#ffffff08;color:#c2c8ce;font-size:20px;margin-bottom:15px}
+.board-empty h3{font-size:13px;margin:0 0 7px}
+.board-empty p{max-width:360px;color:#7f8a93;font-size:10px;line-height:2;margin:0}
+.side-stack{display:grid;gap:14px}
+.empty-list{padding:20px 15px;text-align:center;color:#7f8a93;font-size:10px;line-height:2.1}
+.empty-list .empty-symbol{display:block;font-size:21px;color:#9aa4ac;margin-bottom:7px}
+.ranking-row{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;border-bottom:1px solid #ffffff0d;font-size:10px}
+.ranking-row:last-child{border-bottom:0}
+.ranking-row span{color:#8a959e}
+.ranking-row strong{color:#cfd5d9;font-size:10px}
+.how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.how-card{padding:17px;border:1px solid #ffffff16;border-radius:10px;background:linear-gradient(145deg,#151a1e,#101316)}
+.how-num{width:27px;height:27px;display:grid;place-items:center;border:1px solid #ffffff28;border-radius:7px;color:#e1e5e8;font-size:10px;font-weight:900}
+.how-card h3{font-size:11px;margin:12px 0 5px}
+.how-card p{font-size:9px;color:#808c95;line-height:1.9;margin:0}
+.footer{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #ffffff12;margin-top:34px;padding-top:18px;color:#66717a;font-size:9px}
+.modal-backdrop{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}
+.modal{width:min(470px,100%);padding:22px;border:1px solid #c2c8ce40;border-radius:13px;background:linear-gradient(145deg,#1a2025,#0d1114);box-shadow:0 25px 90px #000b}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.modal-head h2{font-size:16px;margin:0}
+.close{width:30px;height:30px;border-radius:7px;border:1px solid #ffffff23;background:#ffffff08;color:#d7dde1;font-size:17px}
+.modal p{color:#9aa5ad;font-size:10px;line-height:2}
+.modal label{display:block;color:#c4cbd0;font-size:10px;margin:13px 0 7px}
+.modal .input{direction:ltr;text-align:left}
+.modal .btn{width:100%;margin-top:12px}
+@media(max-width:1120px){.workspace{grid-template-columns:minmax(0,1fr) 250px}.hero{grid-template-columns:minmax(0,1.2fr) minmax(190px,.8fr)}}
+@media(max-width:900px){.sidebar{width:205px;padding:18px 13px}.main{margin-right:205px}.workspace{grid-template-columns:1fr}.side-stack{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{min-height:250px;padding:28px}.hero-art img{width:min(190px,90%)}}
+@media(max-width:680px){
+ .sidebar{position:sticky;inset:0 0 auto;width:100%;height:auto;padding:9px 13px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;border-right:0;border-bottom:1px solid #ffffff1c}
+ .brand{padding:0;border:0;gap:9px}.brand img{width:39px;height:39px}.brand-copy strong{font-size:14px}.brand-copy span{font-size:7px}
+ .nav-caption,.nav,.side-bottom{display:none}
+ .main{margin:0}
+ .topbar{height:56px;padding:0 15px}.breadcrumb{font-size:9px}.top-actions .pill{display:none}.top-actions .btn{padding:8px 11px;font-size:9px}
+ .content{padding:17px 13px 45px}
+ .hero{grid-template-columns:1fr;min-height:0;padding:23px 19px;text-align:center;gap:8px}
+ .hero-copy{display:flex;flex-direction:column;align-items:center}
+ .hero h1{font-size:33px;margin:13px 0 6px}
+ .hero p{font-size:10px;line-height:1.9;margin-bottom:15px}
+ .hero-art{min-height:95px;order:-1}.hero-art img{width:112px;max-height:95px}
+ .hero-actions{justify-content:center}
+ .metrics{grid-template-columns:1fr;gap:8px;margin:12px 0 20px}
+ .metric{padding:11px 13px}.metric-icon{width:33px;height:33px;flex-basis:33px}
+ .section-head{margin:23px 0 12px;align-items:flex-start}
+ .section-head h2{font-size:16px}.section-head p{font-size:9px}
+ .side-stack{grid-template-columns:1fr}
+ .how-grid{grid-template-columns:1fr;gap:8px}
+ .how-card{display:grid;grid-template-columns:28px 1fr;column-gap:11px;align-items:center;padding:12px}
+ .how-card h3{margin:0 0 4px}.how-card p{grid-column:2}
+ .footer{flex-direction:column;align-items:flex-start}
+ .input-row{flex-direction:column}.kick-form .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
 <body>
-<header><div class="brand"><div class="logo">NWA</div><div>جولة NWA<small>PLAY WITH KICK CHAT</small></div></div><div class="live-status"><i></i><span id="headerStatus">بانتظار بدء الجولة</span></div></header>
-<main>
-<section class="screen active" id="welcome">
- <div class="hero"><div class="hero-mark">NWA</div><div class="eyebrow">NWA COMMUNITY GAME</div><h1>جولة <span>NWA</span></h1><p>تحدّى الشات، اختار الفئات، جاوب على الأسئلة واجمع أعلى النقاط.<br>جولة جماعية تبدأ مع الستريمر.</p><button class="main-btn" id="startBtn">العب مع شات Kick</button><div class="tiny">بدون تسجيل حساب · أدخل اسم القناة وابدأ</div></div>
-</section>
-<section class="screen" id="connect">
- <div class="connect-layout panel"><div class="step"><b>1</b> اكتب اسم قناتك واضغط اتصال</div><h1>اللعب مع الشات</h1><p>اكتب اسم قناة KICK للانتقال إلى تجهيز الجولة. في هذه النسخة الاتصال الفعلي بالشات غير مفعّل بعد.</p><form id="connectForm"><div class="field"><label for="channel">اسم قناة KICK</label><input id="channel" placeholder="مثال: i7amZzah" autocomplete="off" pattern="[A-Za-z0-9_]{1,25}" required></div><button class="main-btn" type="submit">اتصال بشات Kick</button></form><div class="note">المعاينة الحالية لا تقرأ البث أو رسائل KICK الحقيقية. سنحتاج خدمة خلفية لربط القناة والتحقق من البث واستقبال دخول المشاركين.</div></div>
-</section>
-<section class="screen" id="choose">
- <div class="topline"><div><div class="step"><b>2</b> اختر 6 فئات، وبعدها نجهز لوحة الأسئلة</div><h1>اختر فئاتك</h1></div><span class="stream-name" id="channelBadge">KICK</span></div>
- <div class="panel"><h2>اختار ست فئات للعب</h2><div class="muted">تقدر تحدد الفئات اللي تناسب جولتك. كل فئة تحتوي أسئلة بقيم 200 و400 و600 نقطة.</div><div class="categories" id="categoryPicker"></div><div class="category-actions"><span id="categoryCount">تم اختيار 0 من 6</span><button class="main-btn" id="buildBoard" disabled>ابدأ الجولة</button></div></div>
-</section>
-<section class="screen" id="game">
- <div class="topline"><div><div class="step"><b>3</b> الشات يجاوب على الأسئلة</div><h1>لوحة الأسئلة</h1><div class="muted">اختر الفئة وقيمة السؤال لعرضه على الجميع.</div></div><span class="stream-name" id="gameChannel">KICK</span></div>
- <div class="game-layout"><div class="game-main panel"><div class="board" id="board"></div><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:13px"><span class="muted">الأسئلة المستخدمة تختفي بعد اللعب.</span><button class="sub-btn" id="backCategories">تغيير الفئات</button></div></div>
- <aside class="side">
-  <section class="panel side-panel"><div class="side-head"><h3>المشاركين</h3><span class="live-pill">قائمة تجريبية</span></div><div class="muted" style="margin:0 0 9px">أضف مشاركين يدوياً لمحاكاة دخول الشات.</div><form class="chat-entry" id="participantForm"><input class="chat-input" id="participantName" maxlength="24" placeholder="اسم المشارك"><button type="submit">دخول</button></form><div class="people" id="people" style="margin-top:10px"></div><div class="muted" style="margin-top:10px">المشارك الذي يحصل على النقاط</div><select id="activePlayer" class="chat-input" aria-label="المشارك المحدد"></select></section>
-  <section class="panel side-panel chat-panel"><div class="side-head"><h3>الشات المباشر</h3><span class="live-pill">محاكاة</span></div><div class="chat-log" id="chatLog"><div class="chat-msg">رسائل الشات التجريبية تظهر هنا.</div></div><form class="chat-entry" id="chatForm"><input class="chat-input" id="chatText" maxlength="100" placeholder="اكتب إجابة تجريبية"><button type="submit">إرسال</button></form></section>
-  <section class="panel side-panel"><div class="side-head"><h3>ترتيب النقاط</h3><span class="live-pill">SCORES</span></div><div class="score-list" id="scores"></div></section>
- </aside></div>
-</section>
-</main><footer>جولة NWA · تجربة ألعاب مجتمعية</footer>
-<div class="question-modal" id="questionModal" role="dialog" aria-modal="true"><div class="question-card"><div class="qtop"><span id="qCategory">الفئة</span><span class="qvalue" id="qValue">200 نقطة</span></div><div class="question-text" id="qText"></div><div class="answer-list" id="answers"></div><div class="modal-note" id="qNote">الإجابة تكون من الشات. اختر إجابة في وضع المعاينة.</div><div class="modal-actions"><button class="main-btn" id="closeQuestion" hidden>إغلاق السؤال</button></div></div></div>
+<div class="shell">
+  <aside class="sidebar" aria-label="القائمة الرئيسية">
+    <a class="brand" href="#home">
+      <img src="https://i7amzah.github.io/NWA-Respect/intro-logo.png.jpg" alt="شعار NWA">
+      <span class="brand-copy"><strong>جولة NWA</strong><span>NWA QUIZ PLATFORM</span></span>
+    </a>
+    <div class="nav-caption">القائمة الرئيسية</div>
+    <nav class="nav">
+      <a class="active" href="#home"><span class="nav-ico">⌂</span> الرئيسية</a>
+      <a href="#connect"><span class="nav-ico">↗</span> ربط قناة KICK</a>
+      <a href="#game"><span class="nav-ico">▦</span> لوحة الجولة</a>
+      <a href="#ranking"><span class="nav-ico">≡</span> ترتيب المشاركين</a>
+      <a href="#how"><span class="nav-ico">i</span> طريقة اللعب</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="status-line"><span class="status-dot"></span><span id="sideStatus">بانتظار اسم القناة</span></div>
+      <small>جولة NWA<br>منصة مسابقات المجتمع</small>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="breadcrumb">NWA <strong>/ جولة المسابقات</strong></div>
+      <div class="top-actions">
+        <span class="pill"><span class="status-dot"></span><span id="topStatus">غير متصل بـ KICK</span></span>
+        <button class="btn" type="button" data-open-connect>اتصل بشات KICK</button>
+      </div>
+    </header>
+
+    <main class="content" id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">منصة الجولات الرسمية لمجتمع NWA</span>
+          <h1>التحدّي يبدأ من <span>الشات</span></h1>
+          <p>جهّز جولتك، افتح التحدّي، وخلي المشاركين يتنافسون على النقاط. واجهة واحدة لإدارة الجولة ومتابعة النتائج.</p>
+          <div class="hero-actions">
+            <button class="btn" type="button" data-open-connect>ابدأ جولة جديدة</button>
+            <a class="btn btn-secondary" href="#how">اكتشف طريقة اللعب</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="https://i7amzah.github.io/NWA-Respect/intro-logo.png.jpg" alt="شعار NWA">
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="حالة الجولة">
+        <div class="metric"><span class="metric-icon">◉</span><div><label>حالة القناة</label><strong id="channelMetric">لم يتم إدخال قناة</strong></div></div>
+        <div class="metric"><span class="metric-icon">▦</span><div><label>حالة الجولة</label><strong>لم تبدأ بعد</strong></div></div>
+        <div class="metric"><span class="metric-icon">♙</span><div><label>المشاركون</label><strong>بانتظار دخول الشات</strong></div></div>
+      </section>
+
+      <div class="section-head" id="connect">
+        <div><h2>ربط قناة KICK</h2><p>اكتب اسم المستخدم للقناة التي ستستضيف الجولة.</p></div>
+        <span class="pill">اسم المستخدم فقط</span>
+      </div>
+      <section class="workspace">
+        <div class="card">
+          <div class="card-head"><h3>بيانات القناة</h3><span>إعداد الستريمر</span></div>
+          <form class="kick-form" id="kickForm">
+            <label for="kickUsername">اسم مستخدم KICK</label>
+            <div class="input-row">
+              <input class="input" id="kickUsername" name="kickUsername" placeholder="مثال: i7amZzah" autocomplete="off" maxlength="25" pattern="[A-Za-z0-9_]{1,25}" required>
+              <button class="btn" type="submit">اتصل بشات KICK</button>
+            </div>
+            <p class="form-note">لا تحتاج إلى كتابة رابط القناة أو تسجيل الدخول هنا. اكتب اسم المستخدم فقط.</p>
+            <div class="form-message" id="connectMessage" role="status"></div>
+          </form>
+          <div class="stream-preview">
+            <div class="stream-avatar">N</div>
+            <div class="stream-info"><strong id="streamName">لم يتم تحديد قناة</strong><small id="streamUrl">kick.com/username</small></div>
+            <span class="stream-state" id="streamState">بانتظار الاتصال</span>
+          </div>
+        </div>
+
+        <div class="side-stack">
+          <section class="card">
+            <div class="card-head"><h3>ملخص الجولة</h3><span>الحالة الحالية</span></div>
+            <div class="ranking-row"><span>الجولة</span><strong>غير نشطة</strong></div>
+            <div class="ranking-row"><span>لوحة الأسئلة</span><strong>غير مجهزة</strong></div>
+            <div class="ranking-row"><span>الشات</span><strong>بانتظار الربط</strong></div>
+          </section>
+          <section class="card">
+            <div class="card-head"><h3>آخر حالة اتصال</h3><span>النظام</span></div>
+            <div class="empty-list"><span class="empty-symbol">⌁</span>لم يتم إنشاء اتصال مباشر بعد.</div>
+          </section>
+        </div>
+      </section>
+
+      <div class="section-head" id="game">
+        <div><h2>لوحة الجولة</h2><p>مكان عرض الفئات والأسئلة بعد تجهيز الجولة.</p></div>
+        <span class="pill">لوحة اللعب</span>
+      </div>
+      <section class="workspace">
+        <div class="card board-card">
+          <div class="board-toolbar"><strong>لوحة الأسئلة</strong><span>تظهر الفئات وقيم الأسئلة هنا</span></div>
+          <div class="board-empty">
+            <div class="board-empty-mark">▦</div>
+            <h3>لوحة الجولة جاهزة للتجهيز</h3>
+            <p>بعد تفعيل الربط وإضافة فئات الجولة وأسئلتها، ستظهر لوحة الاختيارات هنا بشكل مباشر.</p>
+            <button class="btn btn-secondary" type="button" data-open-connect>إعداد قناة KICK أولاً</button>
+          </div>
+        </div>
+        <div class="side-stack">
+          <section class="card" id="ranking">
+            <div class="card-head"><h3>ترتيب المشاركين</h3><span>النقاط</span></div>
+            <div class="empty-list"><span class="empty-symbol">≡</span>لا يوجد مشاركون حتى الآن.<br>ستظهر النتائج عند بدء الجولة.</div>
+          </section>
+          <section class="card">
+            <div class="card-head"><h3>شات KICK</h3><span>المحادثة</span></div>
+            <div class="empty-list"><span class="empty-symbol">▤</span>رسائل الشات ستظهر هنا بعد تفعيل الاتصال المباشر.</div>
+          </section>
+        </div>
+      </section>
+
+      <div class="section-head" id="how">
+        <div><h2>طريقة اللعب</h2><p>خطوات الجولة من تجهيز القناة إلى إعلان النتائج.</p></div>
+      </div>
+      <section class="how-grid">
+        <article class="how-card"><span class="how-num">01</span><div><h3>أدخل اسم قناة KICK</h3><p>اكتب اسم المستخدم الخاص بالقناة التي ستستضيف الجولة.</p></div></article>
+        <article class="how-card"><span class="how-num">02</span><div><h3>جهّز لوحة المسابقة</h3><p>اختر الفئات والأسئلة وحدد طريقة احتساب النقاط.</p></div></article>
+        <article class="how-card"><span class="how-num">03</span><div><h3>ابدأ التحدّي</h3><p>تابع المشاركين والإجابات والترتيب من لوحة الجولة.</p></div></article>
+      </section>
+
+      <footer class="footer"><span>جولة NWA © 2026</span><span>بتصميم i7 - i7amZzah</span></footer>
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="connectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="modalTitle">ربط قناة KICK</h2><button class="close" id="closeModal" type="button" aria-label="إغلاق">×</button></div>
+    <p>اكتب اسم قناة KICK فقط. هذه الخطوة تحفظ اسم القناة في الواجهة؛ الاتصال المباشر بالشات يحتاج إكمال خدمة الربط الخلفية قبل تفعيله.</p>
+    <form id="modalKickForm">
+      <label for="modalKickUsername">اسم المستخدم</label>
+      <input class="input" id="modalKickUsername" placeholder="اسم قناة KICK" maxlength="25" pattern="[A-Za-z0-9_]{1,25}" required>
+      <button class="btn" type="submit">حفظ اسم القناة</button>
+    </form>
+  </div>
+</div>
+
 <script>
-const categoryData=[
- {id:"general",name:"معلومات عامة",qs:[
-  ["ما عاصمة الأردن؟",["عمّان","إربد","العقبة","الزرقاء"],0],
-  ["ما أكبر كوكب في المجموعة الشمسية؟",["الأرض","المشتري","زحل","المريخ"],1],
-  ["كم عدد قارات العالم؟",["5","6","7","8"],2]]},
- {id:"games",name:"الألعاب",qs:[
-  ["ما الشركة المطورة للعبة GTA V؟",["Rockstar Games","EA","Ubisoft","Valve"],0],
-  ["ما اسم عالم Minecraft الأساسي؟",["Overworld","Nether","End","Aether"],0],
-  ["في أي لعبة تظهر خريطة Erangel؟",["PUBG","Fortnite","Valorant","Apex"],0]]},
- {id:"esports",name:"Esports",qs:[
-  ["كم لاعباً يبدأ به فريق كرة القدم داخل الملعب؟",["9","10","11","12"],2],
-  ["ما معنى MVP في المنافسات؟",["أكثر لاعب قيمة","أسرع لاعب","أفضل فريق","الحكم"],0],
-  ["أي لعبة تشتهر بنمط 5 ضد 5؟",["Valorant","Minecraft","The Sims","Fall Guys"],0]]},
- {id:"sports",name:"رياضة",qs:[
-  ["كم شوطاً في مباراة كرة القدم؟",["شوط واحد","شوطان","3 أشواط","4 أشواط"],1],
-  ["كم حلقة في شعار الألعاب الأولمبية؟",["4","5","6","7"],1],
-  ["ما الرياضة التي يستخدم فيها المضرب والريشة؟",["التنس","الريشة الطائرة","الاسكواش","الجولف"],1]]},
- {id:"culture",name:"ثقافة عامة",qs:[
-  ["ما اللغة الرسمية في البرازيل؟",["الإسبانية","البرتغالية","الإنجليزية","الفرنسية"],1],
-  ["ما الكوكب المعروف بالكوكب الأحمر؟",["الزهرة","عطارد","المريخ","نبتون"],2],
-  ["ما أسرع حيوان بري؟",["الأسد","الفهد","الحصان","النمر"],1]]},
- {id:"nwa",name:"أسئلة العصابة NWA",qs:[
-  ["مين البوس المذكور بقائمة القيادة؟",["كاسبر باتريونس","انزو سلفاتور","ايريك سلفاتور","باتريك كلارك"],0],
-  ["مين العضو اللي شال تسعة بفايت البلس؟",["ستارك","باسل","معاذ","فالكون"],1],
-  ["شو اسم أول مقر للعصابة ووين كان؟",["فاميليا جنوب","فاميليا غرب","فاميليا شرق","فاميليا شمال"],0],
-  ["اذكر اسم أحد الكوبوس.",["انزو سلفاتور","ستارك","باسل","فالكون"],0],
-  ["اذكر اسم أحد الكوبوس.",["ايريك سلفاتور","معاذ","حودا","هيسوكا"],0],
-  ["اذكر اسم أحد الكوبوس.",["باتريك كلارك","زعيتر","نايف","ريان"],0],
-  ["شو أبرز إنجاز حققته NWA؟",["الفوز على جميع عصابات ريسبكت","الفوز ببطولة فردية","افتتاح أول مقر","تغيير اسم العصابة"],0]]}
-];
-const state={channel:"",selected:[],players:[],used:[],activeQuestion:null};
-const $=id=>document.getElementById(id);
-function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));window.scrollTo({top:0,behavior:"smooth"});}
-function save(){try{localStorage.setItem("nwa-journey-v1",JSON.stringify({players:state.players,used:state.used}));}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem("nwa-journey-v1")||"{}");if(Array.isArray(d.players))state.players=d.players;if(Array.isArray(d.used))state.used=d.used;}catch(e){}}
-function renderPicker(){
- const host=$("categoryPicker");host.innerHTML="";
- categoryData.forEach(cat=>{const b=document.createElement("button");b.type="button";b.className="cat"+(state.selected.includes(cat.id)?" selected":"");b.innerHTML=cat.name+"<small>3 أسئلة · 200 / 400 / 600</small>";b.addEventListener("click",()=>{if(state.selected.includes(cat.id))state.selected=state.selected.filter(x=>x!==cat.id);else if(state.selected.length<6)state.selected.push(cat.id);renderPicker();});host.appendChild(b);});
- $("categoryCount").textContent="تم اختيار "+state.selected.length+" من 6";$("buildBoard").disabled=state.selected.length!==6;
-}
-function renderBoard(){
- const host=$("board");host.innerHTML="";
- state.selected.forEach(id=>{const cat=categoryData.find(c=>c.id===id);const col=document.createElement("div");col.className="board-col";const title=document.createElement("div");title.className="board-title";title.textContent=cat.name;col.appendChild(title);
- (cat.id==="nwa"?cat.qs.map((_,i)=>(i+1)*200):[200,400,600]).forEach((points,i)=>{const b=document.createElement("button");b.type="button";b.className="tile";const key=id+"-"+i;b.textContent=points;b.disabled=state.used.includes(key);b.addEventListener("click",()=>openQuestion(cat,i,points,key));col.appendChild(b);});host.appendChild(col);});
- renderPeople();
-}
-function renderPeople(){
- $("people").innerHTML=state.players.length?state.players.map(p=>'<div class="person"><strong>'+escapeHtml(p.name)+'</strong><em>'+p.score+' نقطة</em></div>').join(""):'<div class="empty">بانتظار دخول المشاركين للشات.</div>';
- $("scores").innerHTML=state.players.length?[...state.players].sort((a,b)=>b.score-a.score).map((p,i)=>'<div class="score-row"><span>'+(i+1)+'. '+escapeHtml(p.name)+'</span><b>'+p.score+'</b></div>').join(""):'<div class="empty">الترتيب يظهر بعد دخول المشاركين.</div>';
- const sel=$("activePlayer");if(sel){const old=sel.value;sel.innerHTML=state.players.map(p=>'<option value="'+escapeHtml(p.name)+'">'+escapeHtml(p.name)+'</option>').join("");if(state.players.some(p=>p.name===old))sel.value=old;}
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function openQuestion(cat,i,points,key){
- let q=cat.qs[i];if(cat.id==="nwa"&&i===2)q=cat.qs[2];
- state.activeQuestion={cat,i,points,key,q,answered:false};
- $("qCategory").textContent=cat.name;$("qValue").textContent=points+" نقطة";$("qText").textContent=q[0];$("qNote").textContent="الإجابة تكون من الشات. اختر إجابة في وضع المعاينة.";$("closeQuestion").hidden=true;
- const answers=$("answers");answers.innerHTML="";
- q[1].forEach((a,idx)=>{const b=document.createElement("button");b.className="answer";b.textContent=a;b.addEventListener("click",()=>answerQuestion(idx));answers.appendChild(b);});
- $("questionModal").classList.add("show");
-}
-function answerQuestion(idx){
- const a=state.activeQuestion;if(!a||a.answered)return;a.answered=true;
- const buttons=[...document.querySelectorAll(".answer")];buttons.forEach((b,i)=>{b.disabled=true;if(i===a.q[2])b.classList.add("correct");else if(i===idx)b.classList.add("wrong");});
- if(idx===a.q[2]){const selected=$("activePlayer").value;const player=state.players.find(p=>p.name===selected);if(player)player.score+=a.points;$("qNote").textContent=player?"إجابة صحيحة! +"+a.points+" نقطة لـ "+player.name+".":"إجابة صحيحة! أضف مشاركاً لاحتساب النقاط.";save();}
- else $("qNote").textContent="الإجابة الصحيحة: "+a.q[1][a.q[2]]+".";
- state.used.push(a.key);save();renderBoard();$("closeQuestion").hidden=false;
-}
-$("closeQuestion").addEventListener("click",()=>{$("questionModal").classList.remove("show");state.activeQuestion=null;});
-$("startBtn").addEventListener("click",()=>showScreen("connect"));
-$("connectForm").addEventListener("submit",e=>{e.preventDefault();const n=$("channel").value.trim().replace(/^@/,"");if(!n)return;state.channel=n;$("channelBadge").textContent="kick.com/"+n;$("gameChannel").textContent="kick.com/"+n;$("headerStatus").textContent="معاينة القناة: "+n;renderPicker();showScreen("choose");});
-$("buildBoard").addEventListener("click",()=>{if(state.selected.length!==6)return;renderBoard();showScreen("game");});
-$("backCategories").addEventListener("click",()=>showScreen("choose"));
-$("participantForm").addEventListener("submit",e=>{e.preventDefault();const name=$("participantName").value.trim();if(!name)return;if(!state.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))state.players.push({name,score:0});$("participantName").value="";save();renderPeople();addChatMessage(name,"دخل الجولة");});
-$("activePlayer").addEventListener("change",()=>renderPeople());
-function addChatMessage(name,msg){const el=document.createElement("div");el.className="chat-msg";const b=document.createElement("b");b.textContent=name;el.append(b,document.createTextNode(msg));$("chatLog").appendChild(el);$("chatLog").scrollTop=$("chatLog").scrollHeight;}
-$("chatForm").addEventListener("submit",e=>{e.preventDefault();const msg=$("chatText").value.trim();if(!msg)return;addChatMessage("مشارك",msg);$("chatText").value="";});
-load();renderPeople();
-</script></body></html>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const modal = $("connectModal");
+  const mainInput = $("kickUsername");
+  const modalInput = $("modalKickUsername");
+  const message = $("connectMessage");
+  let savedName = "";
+
+  function setChannel(value) {
+    const name = value.trim().replace(/^@/, "");
+    if (!/^[A-Za-z0-9_]{1,25}$/.test(name)) {
+      message.textContent = "تأكد من كتابة اسم مستخدم KICK بشكل صحيح.";
+      message.classList.add("show");
+      return false;
+    }
+    savedName = name;
+    mainInput.value = name;
+    modalInput.value = name;
+    $("streamName").textContent = name;
+    $("streamUrl").textContent = "kick.com/" + name;
+    $("channelMetric").textContent = "@" + name;
+    $("streamState").textContent = "تم حفظ الاسم";
+    $("topStatus").textContent = "اسم القناة محفوظ";
+    $("sideStatus").textContent = "تم حفظ اسم القناة";
+    message.textContent = "تم حفظ اسم القناة. الاتصال المباشر بشات KICK غير مفعّل بعد، ولن نعرضه على أنه متصل قبل اختباره فعلياً.";
+    message.classList.add("show");
+    modal.classList.remove("open");
+    try { localStorage.setItem("jawlatNwaKickUsername", name); } catch (_) {}
+    return true;
+  }
+
+  document.querySelectorAll("[data-open-connect]").forEach((button) => {
+    button.addEventListener("click", () => {
+      modal.classList.add("open");
+      modalInput.value = mainInput.value || savedName;
+      setTimeout(() => modalInput.focus(), 30);
+    });
+  });
+
+  $("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) modal.classList.remove("open");
+  });
+  $("kickForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    setChannel(mainInput.value);
+  });
+  $("modalKickForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    setChannel(modalInput.value);
+  });
+  document.querySelectorAll(".nav a").forEach((link) => {
+    link.addEventListener("click", () => {
+      document.querySelectorAll(".nav a").forEach((item) => item.classList.remove("active"));
+      link.classList.add("active");
+    });
+  });
+  try {
+    const prior = localStorage.getItem("jawlatNwaKickUsername");
+    if (prior && /^[A-Za-z0-9_]{1,25}$/.test(prior)) {
+      savedName = prior;
+      mainInput.value = prior;
+      $("streamName").textContent = prior;
+      $("streamUrl").textContent = "kick.com/" + prior;
+      $("channelMetric").textContent = "@" + prior;
+      $("streamState").textContent = "اسم محفوظ سابقاً";
+    }
+  } catch (_) {}
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") modal.classList.remove("open");
+  });
+})();
+</script>
+</body>
+</html>
