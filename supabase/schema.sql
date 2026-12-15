@@ -201,7 +201,7 @@ begin
   if v_message = any (
     array(
       select lower(trim(answer))
-      from unnest(v_key.accepted_answers) as answer
+      from unnest(v_key.accepted_answers) as accepted(answer)
     )
   ) then
     update public.nwa_players
