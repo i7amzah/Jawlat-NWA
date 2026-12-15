@@ -206,7 +206,7 @@ body.intro-active{overflow:hidden}
     <div class="nav-caption">القائمة الرئيسية</div>
     <nav class="nav">
       <a class="active" href="#home"><span class="nav-ico">⌂</span> الرئيسية</a>
-      <a href="#connect"><span class="nav-ico">↗</span> ربط قناة KICK</a>
+      <a href="#connect"><span class="nav-ico">↗</span> دخول الستريمر</a>
       <a href="#game"><span class="nav-ico">▦</span> لوحة الجولة</a>
       <a href="#ranking"><span class="nav-ico">≡</span> ترتيب المشاركين</a>
       <a href="#how"><span class="nav-ico">i</span> طريقة اللعب</a>
@@ -222,7 +222,7 @@ body.intro-active{overflow:hidden}
       <div class="breadcrumb">NWA <strong>/ جولة المسابقات</strong></div>
       <div class="top-actions">
         <span class="pill"><span class="status-dot"></span><span id="topStatus">غير متصل بـ KICK</span></span>
-        <button class="btn" type="button" data-open-connect>اتصل بشات KICK</button>
+        <button class="btn" type="button" data-open-connect>دخول الستريمر</button>
       </div>
     </header>
 
@@ -249,8 +249,8 @@ body.intro-active{overflow:hidden}
       </section>
 
       <div class="section-head" id="connect">
-        <div><h2>ربط قناة KICK</h2><p>اكتب اسم المستخدم للقناة التي ستستضيف الجولة.</p></div>
-        <span class="pill">اسم المستخدم فقط</span>
+        <div><h2>دخول الستريمر</h2><p>اكتب يوزر KICK لفتح صفحة قناتك وتجهيز الجولة.</p></div>
+        <span class="pill">بدون تسجيل مسبق</span>
       </div>
       <section class="workspace">
         <div class="card">
@@ -259,15 +259,15 @@ body.intro-active{overflow:hidden}
             <label for="kickUsername">اسم مستخدم KICK</label>
             <div class="input-row">
               <input class="input" id="kickUsername" name="kickUsername" placeholder="مثال: i7amZzah" autocomplete="off" maxlength="25" pattern="[A-Za-z0-9_]{1,25}" required>
-              <button class="btn" type="submit">اتصل بشات KICK</button>
+              <button class="btn" type="submit">دخول وتجهيز القناة</button>
             </div>
-            <p class="form-note">لا تحتاج إلى كتابة رابط القناة أو تسجيل الدخول هنا. اكتب اسم المستخدم فقط.</p>
+            <p class="form-note">اكتب يوزر KICK فقط. لا تحتاج إلى إنشاء حساب أو ربط KICK مسبقاً.</p>
             <div class="form-message" id="connectMessage" role="status"></div>
           </form>
           <div class="stream-preview">
             <div class="stream-avatar">N</div>
             <div class="stream-info"><strong id="streamName">لم يتم تحديد قناة</strong><small id="streamUrl">kick.com/username</small></div>
-            <span class="stream-state" id="streamState">بانتظار الاتصال</span>
+            <a class="stream-state" id="streamState" href="#" target="_blank" rel="noopener noreferrer" aria-label="فتح بث KICK">بانتظار اليوزر</a>
           </div>
         </div>
 
@@ -327,12 +327,12 @@ body.intro-active{overflow:hidden}
 
 <div class="modal-backdrop" id="connectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
-    <div class="modal-head"><h2 id="modalTitle">ربط قناة KICK</h2><button class="close" id="closeModal" type="button" aria-label="إغلاق">×</button></div>
-    <p>اكتب اسم قناة KICK فقط. هذه الخطوة تحفظ اسم القناة في الواجهة؛ الاتصال المباشر بالشات يحتاج إكمال خدمة الربط الخلفية قبل تفعيله.</p>
+    <div class="modal-head"><h2 id="modalTitle">دخول الستريمر</h2><button class="close" id="closeModal" type="button" aria-label="إغلاق">×</button></div>
+    <p>اكتب يوزر قناة KICK لتجهيز صفحة الستريمر وفتح البث. لا يوجد تسجيل مسبق.</p>
     <form id="modalKickForm">
       <label for="modalKickUsername">اسم المستخدم</label>
       <input class="input" id="modalKickUsername" placeholder="اسم قناة KICK" maxlength="25" pattern="[A-Za-z0-9_]{1,25}" required>
-      <button class="btn" type="submit">حفظ اسم القناة</button>
+      <button class="btn" type="submit">دخول وتجهيز القناة</button>
     </form>
   </div>
 </div>
@@ -390,13 +390,14 @@ body.intro-active{overflow:hidden}
     $("streamName").textContent = name;
     $("streamUrl").textContent = "kick.com/" + name;
     $("channelMetric").textContent = "@" + name;
-    $("streamState").textContent = "تم حفظ الاسم";
-    $("topStatus").textContent = "اسم القناة محفوظ";
-    $("sideStatus").textContent = "تم حفظ اسم القناة";
-    message.textContent = "تم حفظ اسم القناة. الاتصال المباشر بشات KICK غير مفعّل بعد، ولن نعرضه على أنه متصل قبل اختباره فعلياً.";
+    const streamLink = $("streamState");
+    streamLink.href = "https://kick.com/" + encodeURIComponent(name);
+    streamLink.textContent = "افتح البث على KICK";
+    $("topStatus").textContent = "تم تجهيز القناة";
+    $("sideStatus").textContent = "القناة جاهزة للجولة";
+    message.textContent = "تم تجهيز قناة " + name + ". اضغط «افتح البث على KICK» للانتقال إلى البث.";
     message.classList.add("show");
     modal.classList.remove("open");
-    try { localStorage.setItem("jawlatNwaKickUsername", name); } catch (_) {}
     return true;
   }
 
@@ -426,17 +427,7 @@ body.intro-active{overflow:hidden}
       link.classList.add("active");
     });
   });
-  try {
-    const prior = localStorage.getItem("jawlatNwaKickUsername");
-    if (prior && /^[A-Za-z0-9_]{1,25}$/.test(prior)) {
-      savedName = prior;
-      mainInput.value = prior;
-      $("streamName").textContent = prior;
-      $("streamUrl").textContent = "kick.com/" + prior;
-      $("channelMetric").textContent = "@" + prior;
-      $("streamState").textContent = "اسم محفوظ سابقاً";
-    }
-  } catch (_) {}
+  // لا نحفظ يوزر الستريمر على الجهاز؛ كل شخص يدخل بيوزره بنفسه.
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") modal.classList.remove("open");
   });
