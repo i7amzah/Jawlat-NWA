@@ -350,7 +350,13 @@ body.intro-active{overflow:hidden}
     window.setTimeout(() => intro.remove(), 900);
   }
   $("skipIntro").addEventListener("click", closeIntro);
-  window.setTimeout(closeIntro, 4200);
+  document.addEventListener("keydown", (event) => {
+    if (!introClosed && (event.code === "Space" || event.key === " ")) {
+      event.preventDefault();
+      closeIntro();
+    }
+  });
+  window.setTimeout(closeIntro, 12000);
   const modal = $("connectModal");
   const mainInput = $("kickUsername");
   const modalInput = $("modalKickUsername");
