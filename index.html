@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<title>جولة NWA | تحدّي الشات</title>
+<style>
+:root{color-scheme:dark;--bg:#09090b;--panel:#111114;--panel2:#17171b;--line:#29292f;--muted:#92929d;--white:#f4f4f6;--accent:#d7d7dc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#29292f 0,transparent 48%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{height:76px;border-bottom:1px solid #242429;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,76px);background:#09090bd9;position:sticky;top:0;backdrop-filter:blur(14px);z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1px}.mark{width:39px;height:39px;border:1px solid #777;border-radius:12px;display:grid;place-items:center;font-size:14px;background:linear-gradient(145deg,#303036,#101013);box-shadow:0 6px 24px #0008}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
+.status{font-size:12px;color:#b7b7bf;border:1px solid var(--line);padding:9px 13px;border-radius:30px;display:flex;gap:8px;align-items:center}.dot{width:7px;height:7px;border-radius:50%;background:#777}
+main{width:min(1120px,92%);margin:auto;padding:64px 0 80px}.hero{text-align:center;max-width:760px;margin:0 auto 48px}.eyebrow{font-size:11px;letter-spacing:3px;color:#aaa;margin-bottom:18px}.hero h1{font-size:clamp(38px,7vw,72px);margin:0;font-weight:900;letter-spacing:-2px}.hero h1 span{color:#8e8e98}.hero p{color:var(--muted);line-height:2;margin:18px auto 0;font-size:15px;max-width:560px}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.panel{background:linear-gradient(145deg,#17171b,#101013);border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 18px 50px #0004}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.panel h2{font-size:17px;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:7px}.tag{font-size:10px;color:#c5c5cc;border:1px solid #38383f;border-radius:20px;padding:7px 10px}
+label{display:block;font-size:12px;color:#c7c7ce;margin-bottom:10px}input{width:100%;background:#09090c;border:1px solid #33333b;color:white;padding:16px;border-radius:11px;font-size:14px;outline:none;direction:ltr;text-align:left}input:focus{border-color:#999;box-shadow:0 0 0 3px #ffffff0c}.hint{font-size:11px;color:#777782;margin-top:10px;line-height:1.8}
+button{border:0;cursor:pointer;font-family:inherit;font-weight:700}.primary{width:100%;padding:15px;border-radius:11px;background:#e5e5e8;color:#111;margin-top:18px;font-size:13px;transition:.2s}.primary:hover{background:white;transform:translateY(-1px)}.primary:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.preview{margin-top:20px;border:1px dashed #38383f;border-radius:13px;padding:17px;display:flex;align-items:center;gap:13px;background:#0d0d10}.kick{width:42px;height:42px;border-radius:12px;background:#25252b;display:grid;place-items:center;font-weight:900;font-size:12px}.preview strong{font-size:13px}.preview small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.side-grid{display:grid;gap:14px}.stat{padding:19px;border-radius:15px;background:#0d0d10;border:1px solid #25252b}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:28px;margin-top:12px}.stat p{margin:7px 0 0;color:#777782;font-size:11px}
+.lock{display:flex;align-items:center;gap:12px;margin-top:16px;padding:15px;border-radius:13px;background:#17171b;border:1px solid #303037}.lock-icon{width:35px;height:35px;border-radius:10px;background:#24242a;display:grid;place-items:center}.lock strong{font-size:12px}.lock small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:44px 0 17px}.section-title h2{font-size:19px;margin:0}.section-title p{font-size:11px;color:var(--muted);margin:0}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.category{background:#111114;border:1px solid #28282f;border-radius:14px;padding:18px;min-height:90px}.category b{font-size:13px}.category small{display:block;color:#777782;margin-top:9px;font-size:10px}
+footer{border-top:1px solid #222228;text-align:center;padding:25px;color:#696973;font-size:11px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#eee;color:#111;padding:12px 18px;border-radius:10px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){header{height:66px}.layout{grid-template-columns:1fr}.hero{margin-bottom:32px}.categories{grid-template-columns:repeat(2,1fr)}main{padding-top:45px}.panel{padding:20px}.section-title{align-items:start;gap:10px;flex-direction:column}}
+@media(max-width:420px){.categories{grid-template-columns:1fr}.status{font-size:10px}.hero p{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">NWA</div><div>جولة NWA<small>LIVE QUIZ EXPERIENCE</small></div></div><div class="status"><i class="dot"></i> النظام غير متصل حالياً</div></header>
+<main>
+<section class="hero"><div class="eyebrow">NWA COMMUNITY EXPERIENCE</div><h1>خلّ الشات <span>يلعب.</span></h1><p>تحدّي معلومات مباشر يجمع الستريمر والمشاهدين في جولة واحدة. اربط قناة KICK واستعد للمنافسة.</p></section>
+<div class="layout">
+<section class="panel"><div class="panel-head"><div><h2>الدخول إلى الجولة</h2><div class="sub">أدخل اسم قناة الستريمر للبدء</div></div><span class="tag">01 / CONNECT</span></div>
+<form id="channelForm"><label for="channel">اسم قناة KICK</label><input id="channel" name="channel" placeholder="مثال: i7amZzah" autocomplete="off" required pattern="[A-Za-z0-9_]{1,25}"><div class="hint">اكتب اسم المستخدم فقط، بدون رابط القناة أو علامة @.</div><button class="primary" type="submit">تحقق من القناة <span>←</span></button></form>
+<div class="preview"><div class="kick">KICK</div><div><strong id="channelName">بانتظار اسم القناة</strong><small id="channelHint">سيظهر اسم القناة هنا بعد إدخاله</small></div></div></section>
+<aside class="side-grid"><div class="panel"><div class="panel-head"><div><h2>حالة الجولة</h2><div class="sub">لا تبدأ الجولة إلا بتفعيل الستريمر</div></div><span class="tag">LIVE STATUS</span></div><div class="stat"><div class="stat-top"><span>حالة اللعب</span><span>● مغلقة</span></div><strong>غير متاحة</strong><p>بانتظار اتصال القناة وتفعيل الجولة.</p></div><div class="lock"><div class="lock-icon">⌑</div><div><strong>الدخول مغلق حالياً</strong><small>سيتم فتح المشاركة عند بدء جولة فعلية.</small></div></div></div></aside>
+</div>
+<div class="section-title"><h2>مراحل التحدّي</h2><p>من القناة إلى لوحة النتائج</p></div>
+<div class="categories"><div class="category"><b>01 — ربط القناة</b><small>تحديد قناة الستريمر</small></div><div class="category"><b>02 — دخول المشاركين</b><small>انضمام المشاهدين من الشات</small></div><div class="category"><b>03 — اختيار التصنيفات</b><small>تحديد مواضيع الأسئلة</small></div><div class="category"><b>04 — لوحة الأسئلة</b><small>اختيار قيمة السؤال</small></div><div class="category"><b>05 — احتساب النقاط</b><small>تحديث النتائج خلال الجولة</small></div><div class="category"><b>06 — لوحة المتصدرين</b><small>عرض ترتيب المشاركين</small></div></div>
+</main>
+<footer>جولة NWA · تجربة مجتمعية مستقلة</footer><div class="toast" id="toast">تم حفظ اسم القناة في المعاينة — الربط الفعلي قيد التطوير.</div>
+<script>
+const form=document.getElementById('channelForm'),input=document.getElementById('channel'),name=document.getElementById('channelName'),hint=document.getElementById('channelHint'),toast=document.getElementById('toast');
+form.addEventListener('submit',e=>{e.preventDefault();if(!input.reportValidity())return;const value=input.value.trim().replace(/^@/,'');name.textContent='kick.com/'+value;hint.textContent='تم إدخال القناة — هذه معاينة واجهة وليست اتصالاً مباشراً.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3200)});
+</script>
+</body></html>
