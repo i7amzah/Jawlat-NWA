@@ -177,7 +177,7 @@ body.intro-active{overflow:hidden}
 @keyframes introRise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes introRule{from{width:0;opacity:0}to{width:95px;opacity:1}}
 @keyframes introDot{0%,80%,100%{transform:scale(.65);opacity:.4}40%{transform:scale(1.2);opacity:1}}
-@media(max-width:600px){.intro-logo-wrap{width:190px;height:190px}.intro-kicker{font-size:8px;letter-spacing:3px}.intro-subtitle{font-size:9px}.intro-skip{bottom:20px}}
+.intro-progress{display:none;align-items:center;gap:10px;width:min(260px,75vw);margin:18px auto 0;color:#c2c8ce;font:700 10px "Cairo",sans-serif;direction:ltr}.intro-progress-track{height:4px;flex:1;overflow:hidden;border-radius:10px;background:#ffffff18}.intro-progress-track span{display:block;width:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#737e87,#e1e5e8)}.intro-progress b{min-width:32px;text-align:right}@media(max-width:600px){.intro-logo-wrap{width:190px;height:190px}.intro-kicker{font-size:8px;letter-spacing:3px}.intro-subtitle{font-size:9px}.intro-skip{display:none}.intro-loading{display:none}.intro-progress{display:flex}}
 @media(prefers-reduced-motion:reduce){.intro-screen:before,.intro-screen:after,.intro-logo-wrap:before,.intro-logo-wrap:after,.intro-logo-wrap img,.intro-content,.intro-loading i{animation:none!important}}
 
 </style>
@@ -192,7 +192,7 @@ body.intro-active{overflow:hidden}
     <h1 class="intro-title">جولة <span>مع الشات</span></h1>
     <div class="intro-rule"></div>
     <p class="intro-subtitle">استعد للتحدّي</p>
-    <div class="intro-loading"><span>LOADING EXPERIENCE</span><i></i><i></i><i></i></div>
+    <div class="intro-loading"><span class="intro-loading-label">LOADING EXPERIENCE</span><i></i><i></i><i></i></div><div class="intro-progress"><div class="intro-progress-track"><span id="introProgressBar"></span></div><b id="introProgressText">0%</b></div>
   </div>
   <button class="intro-skip" id="skipIntro" type="button">اضغط Space للمتابعة</button>
 </div>
@@ -356,6 +356,21 @@ body.intro-active{overflow:hidden}
       closeIntro();
     }
   });
+  if (window.matchMedia("(max-width: 600px)").matches) {
+    const bar = $("introProgressBar");
+    const label = $("introProgressText");
+    const started = Date.now();
+    const duration = 4200;
+    const progressTimer = window.setInterval(() => {
+      const percent = Math.min(100, Math.floor(((Date.now() - started) / duration) * 100));
+      bar.style.width = percent + "%";
+      label.textContent = percent + "%";
+      if (percent >= 100) {
+        window.clearInterval(progressTimer);
+        closeIntro();
+      }
+    }, 40);
+  }
   const modal = $("connectModal");
   const mainInput = $("kickUsername");
   const modalInput = $("modalKickUsername");
