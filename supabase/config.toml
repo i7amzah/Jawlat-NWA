@@ -2,3 +2,9 @@ project_id = "jawlat-nwa"
 
 [functions.kick-webhook]
 verify_jwt = false
+
+[functions.kick-oauth-start]
+verify_jwt = false
+
+[functions.kick-oauth-callback]
+verify_jwt = false
