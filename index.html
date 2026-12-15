@@ -1,363 +1,123 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#09090b">
-<title>جولة NWA | سين جيم</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050805">
+<title>جولة NWA | العب مع شات Kick</title>
 <style>
-:root{color-scheme:dark;--bg:#09090b;--panel:#121216;--panel2:#19191f;--line:#303038;--muted:#9999a4;--white:#f4f4f6;--silver:#d5d5dc;--accent:#e4e4e8}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -12%,#303038 0,transparent 44%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-header{height:74px;border-bottom:1px solid #27272e;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(17px,5vw,70px);background:#09090be8;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1px}
-.mark{width:40px;height:40px;border:1px solid #777780;border-radius:12px;display:grid;place-items:center;font-size:13px;background:linear-gradient(145deg,#34343d,#101014);box-shadow:0 7px 22px #0008}
-.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:4px}
-.status{font-size:11px;color:#c5c5cd;border:1px solid var(--line);padding:9px 13px;border-radius:30px;display:flex;gap:8px;align-items:center}
-.dot{width:7px;height:7px;border-radius:50%;background:#8e8e98}
-main{width:min(1160px,92%);margin:auto;padding:46px 0 70px}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch;margin-bottom:34px}
-.intro{padding:24px 8px}
-.eyebrow{font-size:10px;letter-spacing:3px;color:#aaaab4;margin-bottom:15px}
-h1{font-size:clamp(36px,6vw,65px);line-height:1.2;margin:0;font-weight:900;letter-spacing:-2px}
-h1 span{color:#92929d}
-.intro p{color:var(--muted);line-height:2;font-size:14px;max-width:570px;margin:15px 0 0}
-.panel{background:linear-gradient(145deg,#19191f,#101014);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 16px 42px #0004}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-.panel h2{font-size:16px;margin:0}
-.sub{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.7}
-.tag{font-size:10px;color:#c7c7cf;border:1px solid #41414a;border-radius:30px;padding:7px 10px;white-space:nowrap}
-label{display:block;font-size:12px;color:#c9c9d0;margin-bottom:9px}
-input,select{width:100%;background:#09090c;border:1px solid #393941;color:white;padding:13px 14px;border-radius:10px;font-size:13px;outline:none}
-input:focus,select:focus{border-color:#a4a4ad;box-shadow:0 0 0 3px #fff1}
-.channel-row{display:grid;grid-template-columns:1fr auto;gap:8px}
-.primary{border:0;background:#e5e5e9;color:#111116;border-radius:10px;padding:13px 17px;font-size:12px;font-weight:800}
-.secondary{background:#222229;color:#ededf1;border:1px solid #41414a;border-radius:10px;padding:10px 14px;font-size:11px;font-weight:700}
-.hint{font-size:10px;color:#82828d;line-height:1.8;margin-top:10px}
-.preview{margin-top:14px;padding:12px;border:1px dashed #383840;border-radius:11px;background:#0d0d11;display:flex;gap:11px;align-items:center}
-.kick{width:37px;height:37px;display:grid;place-items:center;border-radius:9px;background:#24242b;font-size:10px;font-weight:900}
-.preview strong{font-size:12px}.preview small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:34px 0 16px}
-.section-head h2{font-size:22px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:0}
-.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:15px;align-items:start}
-.board-wrap{background:linear-gradient(145deg,#16161c,#101014);border:1px solid var(--line);border-radius:18px;padding:18px}
-.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.category{border:1px solid #34343d;border-radius:14px;background:#0c0c10;padding:14px;min-width:0}
-.category-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:11px;border-bottom:1px solid #292930}
-.category-head strong{font-size:14px}.category-head span{font-size:10px;color:var(--muted)}
-.question-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.qtile{min-height:65px;border:1px solid #3c3c46;background:linear-gradient(145deg,#22222a,#17171d);border-radius:10px;color:#f1f1f4;padding:9px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:.18s}
-.qtile:hover:not(:disabled){border-color:#c8c8d0;transform:translateY(-2px);background:#2b2b34}
-.qtile b{font-size:16px;letter-spacing:.3px}.qtile small{font-size:9px;color:#aaaab4}
-.qtile:disabled{opacity:.36;cursor:default;border-style:dashed;text-decoration:line-through}
-.score-panel{display:flex;flex-direction:column;gap:12px}
-.score-panel .panel{padding:18px}
-.player-form{display:grid;grid-template-columns:1fr auto;gap:7px}
-.player-form button{padding-inline:13px}
-.players{display:grid;gap:7px;margin-top:13px}
-.player{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border:1px solid #2e2e36;background:#0e0e12;border-radius:9px;font-size:11px}
-.player .points{color:#dedee4;font-weight:900;font-variant-numeric:tabular-nums}
-.empty{color:#777782;text-align:center;font-size:11px;padding:16px 5px;line-height:1.8}
-.rules{display:grid;gap:10px}
-.rule{display:flex;gap:10px;align-items:center;color:#c7c7ce;font-size:11px;line-height:1.7}
-.rule b{width:24px;height:24px;border-radius:7px;background:#25252d;display:grid;place-items:center;font-size:10px;flex:none}
-.board-actions{display:flex;justify-content:flex-end;margin-top:13px}
-.foot{text-align:center;border-top:1px solid #24242a;padding:22px 10px;color:#74747f;font-size:10px}
-.modal{position:fixed;inset:0;z-index:20;background:#000b;display:none;align-items:center;justify-content:center;padding:16px}
-.modal.show{display:flex}
-.modal-card{width:min(570px,100%);background:linear-gradient(145deg,#1b1b22,#101014);border:1px solid #50505a;border-radius:18px;padding:23px;box-shadow:0 25px 90px #000b}
-.modal-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.modal-top span{font-size:11px;color:#bdbdc6}
-.close{width:32px;height:32px;border-radius:9px;background:#26262e;color:white;border:1px solid #46464f;font-size:18px}
-.modal-points{font-size:12px;color:#dddde3;border:1px solid #4b4b55;padding:7px 11px;border-radius:30px}
-.modal-question{font-size:clamp(19px,3vw,25px);font-weight:900;line-height:1.8;margin:22px 0}
-.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.answer{border:1px solid #41414b;background:#24242c;color:#f4f4f6;text-align:right;border-radius:10px;padding:13px;font-size:12px;min-height:48px}
-.answer:hover:not(:disabled){border-color:#c8c8d0;background:#303039}
-.answer.correct{border-color:#83b89a;background:#173022}
-.answer.wrong{border-color:#b77a7a;background:#351d20}
-.answer:disabled{cursor:default;opacity:.88}
-.answer-note{min-height:42px;margin-top:15px;color:#c6c6ce;font-size:12px;line-height:1.8}
-.modal-footer{display:flex;justify-content:flex-end;margin-top:12px}
-.modal-footer button{min-width:120px}
-@media(max-width:850px){.hero{grid-template-columns:1fr}.intro{padding:8px 2px}.game-layout{grid-template-columns:1fr}.score-panel{display:grid;grid-template-columns:1fr 1fr}.score-panel .rules-panel{grid-column:1/-1}}
-@media(max-width:620px){header{height:65px}.status{font-size:9px;padding:8px 9px}main{padding-top:30px}.panel{padding:17px}.board{grid-template-columns:1fr}.score-panel{display:flex}.section-head{align-items:start;flex-direction:column}.channel-row{grid-template-columns:1fr}.channel-row button{width:100%}.answers{grid-template-columns:1fr}.board-wrap{padding:11px}.category{padding:12px}}
-</style>
-</head>
+:root{--bg:#050805;--panel:#0b120b;--panel2:#101a10;--line:#203820;--green:#48ff18;--green2:#1bc900;--white:#f2fff0;--muted:#91a18e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#143111 0,transparent 48%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}header{height:70px;border-bottom:1px solid #183018;background:#050805ed;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,5vw,68px);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.brand{display:flex;align-items:center;gap:10px;font-weight:900}.logo{width:39px;height:39px;border:1px solid #45e91b;border-radius:11px;color:var(--green);display:grid;place-items:center;font-size:12px;box-shadow:0 0 18px #36fa1725}.brand small{display:block;font-size:9px;color:#91a18e;letter-spacing:2px;margin-top:4px}.live-status{font-size:10px;color:#c6d9c1;border:1px solid #254322;padding:8px 12px;border-radius:30px}.live-status i{display:inline-block;width:7px;height:7px;background:#ffb52b;border-radius:50%;margin-left:7px}
+main{width:min(1200px,94%);margin:auto;padding:36px 0 60px}.screen{display:none}.screen.active{display:block}.center{text-align:center}.hero{min-height:calc(100vh - 165px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 12px}.hero-mark{width:86px;height:86px;border:1px solid #43ed17;border-radius:25px;display:grid;place-items:center;color:var(--green);font-weight:1000;font-size:24px;box-shadow:0 0 50px #36fa1730;margin-bottom:25px;background:linear-gradient(145deg,#142314,#080d08)}.eyebrow{color:var(--green);font-size:10px;letter-spacing:4px;margin-bottom:14px}.hero h1{font-size:clamp(38px,7vw,76px);margin:0;font-weight:1000;line-height:1.15}.hero h1 span{color:var(--green);text-shadow:0 0 24px #3cff2b44}.hero p{color:#a5b5a1;font-size:13px;line-height:2;margin:15px 0 27px}.main-btn{background:var(--green);color:#061004;border:0;border-radius:9px;padding:14px 30px;font-weight:1000;box-shadow:0 0 24px #43ff1b3b;transition:.18s}.main-btn:hover{background:#7aff53;transform:translateY(-2px)}.sub-btn{background:#111a11;border:1px solid #31502e;color:#dff5dc;border-radius:9px;padding:12px 17px;font-weight:700}.tiny{font-size:10px;color:#71816d;margin-top:16px}
+.panel{background:linear-gradient(145deg,#0e180e,#080d08);border:1px solid #1f3a1e;border-radius:15px;padding:20px;box-shadow:0 15px 40px #0005}.panel h2{font-size:17px;margin:0}.muted{font-size:11px;color:var(--muted);line-height:1.8;margin-top:6px}.step{display:inline-flex;align-items:center;gap:7px;border:1px solid #35632e;color:#dffbd8;border-radius:30px;padding:6px 12px;font-size:10px;margin-bottom:17px}.step b{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#071006}
+.connect-layout{max-width:740px;margin:35px auto}.connect-layout h1{font-size:29px;margin:0 0 9px}.connect-layout p{color:var(--muted);font-size:12px;line-height:1.8}.field{margin-top:20px}.field label{display:block;font-size:11px;color:#d2e4ce;margin-bottom:9px}.field input,.chat-input{width:100%;background:#050905;border:1px solid #2a4826;border-radius:9px;padding:14px;color:white;outline:none}.field input:focus,.chat-input:focus{border-color:var(--green);box-shadow:0 0 0 3px #4dff1918}.field .main-btn{margin-top:12px;width:100%}.note{border-right:3px solid var(--green);padding:8px 12px;background:#101b10;color:#9eae99;font-size:10px;line-height:1.9;margin-top:15px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.topline h1{font-size:clamp(22px,4vw,32px);margin:0}.stream-name{font-size:10px;color:var(--green);border:1px solid #2b5326;padding:8px 11px;border-radius:30px}
+.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:19px}.cat{background:#0a110a;border:1px solid #294427;color:#f0ffed;border-radius:12px;min-height:82px;padding:15px;text-align:center;font-weight:800}.cat small{display:block;color:#81947c;font-size:9px;margin-top:7px}.cat.selected{border-color:var(--green);background:#10240e;box-shadow:inset 0 0 0 1px #47ff1833,0 0 20px #39ff1717}.cat.selected:after{content:"✓ محددة";display:block;color:var(--green);font-size:9px;margin-top:8px}.category-actions{display:flex;justify-content:space-between;align-items:center;margin-top:17px;gap:10px}.category-actions span{font-size:10px;color:var(--muted)}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:14px;align-items:start}.game-main{min-width:0}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.board-col{border:1px solid #244222;background:#080e08;border-radius:10px;overflow:hidden}.board-title{padding:12px 5px;text-align:center;font-size:11px;font-weight:900;background:#102010;border-bottom:1px solid #274a23}.tile{width:100%;height:68px;background:linear-gradient(145deg,#101d10,#0b130b);border:0;border-bottom:1px solid #1c351a;color:var(--green);font-size:19px;font-weight:1000;text-shadow:0 0 12px #4dff1855}.tile:last-child{border-bottom:0}.tile:hover:not(:disabled){background:#193016}.tile:disabled{color:#40543c;text-decoration:line-through;cursor:default;background:#090e09}
+.side{display:grid;gap:12px}.side-panel{padding:15px}.side-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.side-head h3{font-size:13px;margin:0}.live-pill{font-size:9px;color:var(--green);border:1px solid #285125;border-radius:20px;padding:5px 8px}.people{display:grid;gap:7px}.person{display:flex;align-items:center;justify-content:space-between;background:#0b120b;border:1px solid #1c321a;border-radius:7px;padding:8px 9px;font-size:10px}.person strong{color:#dff8d8}.person em{font-style:normal;color:var(--green);font-weight:900}.empty{color:#71816d;font-size:10px;text-align:center;padding:17px 4px;line-height:1.8}.chat-log{height:185px;overflow:auto;display:flex;flex-direction:column;gap:7px;padding:4px 0}.chat-msg{font-size:10px;line-height:1.7;color:#a9b9a5;overflow-wrap:anywhere}.chat-msg b{color:var(--green);margin-left:5px}.chat-entry{display:grid;grid-template-columns:1fr auto;gap:6px}.chat-entry button{background:#172b14;border:1px solid #31582a;color:var(--green);border-radius:7px;padding:0 11px;font-size:10px}.chat-input{padding:10px;font-size:10px}.score-list{display:grid;gap:6px}.score-row{display:flex;justify-content:space-between;background:#0a110a;padding:8px;border-radius:7px;font-size:10px}.score-row b{color:var(--green)}
+.question-modal{position:fixed;inset:0;background:#000d;z-index:20;display:none;align-items:center;justify-content:center;padding:15px}.question-modal.show{display:flex}.question-card{width:min(620px,100%);border:1px solid #4c9b39;background:linear-gradient(145deg,#101c0f,#060a06);border-radius:16px;padding:23px;box-shadow:0 0 60px #36ff1c24}.qtop{display:flex;justify-content:space-between;align-items:center;color:var(--green);font-size:11px}.qvalue{border:1px solid #38632e;padding:7px 10px;border-radius:20px}.question-text{font-size:clamp(19px,3vw,27px);font-weight:900;line-height:1.8;text-align:center;margin:26px 0}.answer-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.answer{background:#101a10;border:1px solid #294827;color:#efffed;border-radius:8px;padding:12px;font-size:11px}.answer.correct{border-color:var(--green);background:#173713;color:var(--green)}.answer.wrong{border-color:#a44b4b;background:#311414}.answer:disabled{opacity:.8}.modal-note{text-align:center;color:#b8cbb3;font-size:11px;line-height:1.8;min-height:38px;margin-top:13px}.modal-actions{display:flex;justify-content:center;margin-top:9px}
+footer{text-align:center;border-top:1px solid #172716;padding:20px;color:#657460;font-size:9px}
+@media(max-width:850px){.game-layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .chat-panel{grid-column:1/-1}}
+@media(max-width:600px){main{padding-top:25px}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.board{gap:5px}.tile{height:58px;font-size:16px}.board-title{font-size:9px;padding:10px 3px}.side{display:flex;flex-direction:column}.topline{align-items:flex-start;flex-direction:column}.category-actions{flex-wrap:wrap}.answer-list{grid-template-columns:1fr}.question-card{padding:17px}}
+</style></head>
 <body>
-<header>
-  <div class="brand"><div class="mark">NWA</div><div>جولة NWA<small>QUIZ BOARD</small></div></div>
-  <div class="status"><i class="dot"></i> معاينة اللعبة — غير متصلة بـ KICK</div>
-</header>
+<header><div class="brand"><div class="logo">NWA</div><div>جولة NWA<small>PLAY WITH KICK CHAT</small></div></div><div class="live-status"><i></i><span id="headerStatus">بانتظار بدء الجولة</span></div></header>
 <main>
-  <section class="hero">
-    <div class="intro">
-      <div class="eyebrow">NWA COMMUNITY GAME</div>
-      <h1>خلّ الشات <span>يلعب.</span></h1>
-      <p>لوحة سين جيم بتصنيفات وأسئلة ونقاط. اختار الفئة وقيمة السؤال، جاوب صح واجمع النقاط لمتصدر الجولة.</p>
-    </div>
-    <section class="panel">
-      <div class="panel-head"><div><h2>قناة الستريمر</h2><div class="sub">أدخل اسم قناة KICK لعرضها في المعاينة</div></div><span class="tag">STREAMER</span></div>
-      <form id="channelForm">
-        <label for="channel">اسم قناة KICK</label>
-        <div class="channel-row"><input id="channel" placeholder="مثال: i7amZzah" autocomplete="off" pattern="[A-Za-z0-9_]{1,25}"><button class="primary" type="submit">عرض القناة</button></div>
-      </form>
-      <div class="preview"><div class="kick">KICK</div><div><strong id="channelName">بانتظار اسم القناة</strong><small id="channelHint">هذه معاينة للاسم فقط — البث والشات المباشران غير مربوطين بعد.</small></div></div>
-    </section>
-  </section>
-
-  <div class="section-head"><div><h2>لوحة سين جيم</h2><div class="sub">اختَر أي سؤال متاح من الفئة المناسبة</div></div><p>كل إجابة صحيحة تضيف قيمة السؤال لرصيد اللاعب المحدد.</p></div>
-  <section class="game-layout">
-    <div class="board-wrap">
-      <div class="board" id="gameBoard"></div>
-      <div class="board-actions"><button class="secondary" id="resetBoard" type="button">إعادة ضبط الجولة</button></div>
-    </div>
-    <aside class="score-panel">
-      <section class="panel">
-        <div class="panel-head"><div><h2>المتسابقون</h2><div class="sub">أضف أسماء اللاعبين وابدأ تسجيل النقاط</div></div><span class="tag">SCORES</span></div>
-        <form class="player-form" id="playerForm"><input id="playerName" maxlength="24" placeholder="اسم المتسابق" required><button class="primary" type="submit">إضافة</button></form>
-        <div class="sub" style="margin-top:13px">اللاعب الذي ستُضاف له النقاط</div>
-        <select id="activePlayer" aria-label="اللاعب الحالي"><option value="">لا يوجد لاعب بعد</option></select>
-        <div class="players" id="playersList"><div class="empty">أضف أول متسابق لعرض الترتيب.</div></div>
-      </section>
-      <section class="panel rules-panel">
-        <div class="panel-head"><div><h2>طريقة اللعب</h2><div class="sub">خطوات الجولة</div></div><span class="tag">HOW TO PLAY</span></div>
-        <div class="rules">
-          <div class="rule"><b>01</b><span>أضف أسماء المتسابقين.</span></div>
-          <div class="rule"><b>02</b><span>اختَر فئة السؤال وقيمته.</span></div>
-          <div class="rule"><b>03</b><span>حدّد الإجابة الصحيحة لتحصل على النقاط.</span></div>
-        </div>
-        <div class="hint">النتائج والأسئلة المستخدمة تُحفظ على هذا الجهاز فقط في النسخة الحالية. مزامنة المشاركين مع شات KICK تحتاج ربطاً خلفياً لاحقاً.</div>
-      </section>
-    </aside>
-  </section>
-</main>
-<footer class="foot">جولة NWA · تجربة مجتمعية مستقلة</footer>
-
-<div class="modal" id="questionModal" role="dialog" aria-modal="true" aria-labelledby="modalQuestion">
-  <section class="modal-card">
-    <div class="modal-top"><span id="modalCategory">الفئة</span><div style="display:flex;align-items:center;gap:9px"><span class="modal-points" id="modalPoints">200 نقطة</span><button class="close" id="closeModal" type="button" aria-label="إغلاق">×</button></div></div>
-    <div class="modal-question" id="modalQuestion"></div>
-    <div class="answers" id="modalAnswers"></div>
-    <div class="answer-note" id="answerNote">اختر إجابتك.</div>
-    <div class="modal-footer"><button class="primary" id="finishQuestion" type="button" hidden>إغلاق السؤال</button></div>
-  </section>
-</div>
-
+<section class="screen active" id="welcome">
+ <div class="hero"><div class="hero-mark">NWA</div><div class="eyebrow">NWA COMMUNITY GAME</div><h1>جولة <span>NWA</span></h1><p>تحدّى الشات، اختار الفئات، جاوب على الأسئلة واجمع أعلى النقاط.<br>جولة جماعية تبدأ مع الستريمر.</p><button class="main-btn" id="startBtn">العب مع شات Kick</button><div class="tiny">بدون تسجيل حساب · أدخل اسم القناة وابدأ</div></div>
+</section>
+<section class="screen" id="connect">
+ <div class="connect-layout panel"><div class="step"><b>1</b> اكتب اسم قناتك واضغط اتصال</div><h1>اللعب مع الشات</h1><p>اكتب اسم قناة KICK للانتقال إلى تجهيز الجولة. في هذه النسخة الاتصال الفعلي بالشات غير مفعّل بعد.</p><form id="connectForm"><div class="field"><label for="channel">اسم قناة KICK</label><input id="channel" placeholder="مثال: i7amZzah" autocomplete="off" pattern="[A-Za-z0-9_]{1,25}" required></div><button class="main-btn" type="submit">اتصال بشات Kick</button></form><div class="note">المعاينة الحالية لا تقرأ البث أو رسائل KICK الحقيقية. سنحتاج خدمة خلفية لربط القناة والتحقق من البث واستقبال دخول المشاركين.</div></div>
+</section>
+<section class="screen" id="choose">
+ <div class="topline"><div><div class="step"><b>2</b> اختر 6 فئات، وبعدها نجهز لوحة الأسئلة</div><h1>اختر فئاتك</h1></div><span class="stream-name" id="channelBadge">KICK</span></div>
+ <div class="panel"><h2>اختار ست فئات للعب</h2><div class="muted">تقدر تحدد الفئات اللي تناسب جولتك. كل فئة تحتوي أسئلة بقيم 200 و400 و600 نقطة.</div><div class="categories" id="categoryPicker"></div><div class="category-actions"><span id="categoryCount">تم اختيار 0 من 6</span><button class="main-btn" id="buildBoard" disabled>ابدأ الجولة</button></div></div>
+</section>
+<section class="screen" id="game">
+ <div class="topline"><div><div class="step"><b>3</b> الشات يجاوب على الأسئلة</div><h1>لوحة الأسئلة</h1><div class="muted">اختر الفئة وقيمة السؤال لعرضه على الجميع.</div></div><span class="stream-name" id="gameChannel">KICK</span></div>
+ <div class="game-layout"><div class="game-main panel"><div class="board" id="board"></div><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:13px"><span class="muted">الأسئلة المستخدمة تختفي بعد اللعب.</span><button class="sub-btn" id="backCategories">تغيير الفئات</button></div></div>
+ <aside class="side">
+  <section class="panel side-panel"><div class="side-head"><h3>المشاركين</h3><span class="live-pill">قائمة تجريبية</span></div><div class="muted" style="margin:0 0 9px">أضف مشاركين يدوياً لمحاكاة دخول الشات.</div><form class="chat-entry" id="participantForm"><input class="chat-input" id="participantName" maxlength="24" placeholder="اسم المشارك"><button type="submit">دخول</button></form><div class="people" id="people" style="margin-top:10px"></div></section>
+  <section class="panel side-panel chat-panel"><div class="side-head"><h3>الشات المباشر</h3><span class="live-pill">محاكاة</span></div><div class="chat-log" id="chatLog"><div class="chat-msg">رسائل الشات التجريبية تظهر هنا.</div></div><form class="chat-entry" id="chatForm"><input class="chat-input" id="chatText" maxlength="100" placeholder="اكتب إجابة تجريبية"><button type="submit">إرسال</button></form></section>
+  <section class="panel side-panel"><div class="side-head"><h3>ترتيب النقاط</h3><span class="live-pill">SCORES</span></div><div class="score-list" id="scores"></div></section>
+ </aside></div>
+</section>
+</main><footer>جولة NWA · تجربة ألعاب مجتمعية</footer>
+<div class="question-modal" id="questionModal" role="dialog" aria-modal="true"><div class="question-card"><div class="qtop"><span id="qCategory">الفئة</span><span class="qvalue" id="qValue">200 نقطة</span></div><div class="question-text" id="qText"></div><div class="answer-list" id="answers"></div><div class="modal-note" id="qNote">الإجابة تكون من الشات. اختر إجابة في وضع المعاينة.</div><div class="modal-actions"><button class="main-btn" id="closeQuestion" hidden>إغلاق السؤال</button></div></div></div>
 <script>
-const questionSets = [
-  {
-    id:"general",
-    name:"أسئلة عامة",
-    questions:[
-      {text:"ما عاصمة الأردن؟",options:["عمّان","إربد","العقبة","الزرقاء"],correct:0},
-      {text:"ما أكبر كوكب في المجموعة الشمسية؟",options:["الأرض","المشتري","زحل","المريخ"],correct:1},
-      {text:"كم عدد قارات العالم؟",options:["5","6","7","8"],correct:2},
-      {text:"ما الكوكب المعروف بالكوكب الأحمر؟",options:["الزهرة","عطارد","المريخ","نبتون"],correct:2},
-      {text:"ما الحيوان المعروف بلقب سفينة الصحراء؟",options:["الحصان","الجمل","الغزال","الفيل"],correct:1},
-      {text:"ما اللغة الرسمية في البرازيل؟",options:["الإسبانية","البرتغالية","الإنجليزية","الفرنسية"],correct:1},
-      {text:"كم ضلعًا للمثلث؟",options:["2","3","4","5"],correct:1},
-      {text:"ما أسرع حيوان بري؟",options:["الأسد","الفهد","الحصان","النمر"],correct:1},
-      {text:"ما العنصر الذي يرمز له بالرمز O؟",options:["الذهب","الأكسجين","الحديد","الهيدروجين"],correct:1},
-      {text:"في أي قارة تقع مصر؟",options:["آسيا","أوروبا","أفريقيا","أمريكا الجنوبية"],correct:2},
-      {text:"كم دقيقة في الساعة الواحدة؟",options:["30","45","60","90"],correct:2},
-      {text:"ما أكبر محيط في العالم؟",options:["الأطلسي","الهندي","المتجمد الشمالي","الهادئ"],correct:3},
-      {text:"ما اسم العملية التي تصنع بها النباتات غذاءها؟",options:["التبخر","البناء الضوئي","التكاثف","التنفس"],correct:1},
-      {text:"كم عدد ألوان قوس قزح التقليدية؟",options:["5","6","7","8"],correct:2},
-      {text:"ما عاصمة اليابان؟",options:["بكين","سيول","طوكيو","بانكوك"],correct:2},
-      {text:"أي من هذه الحيوانات من الثدييات؟",options:["القرش","الدلفين","الأخطبوط","التمساح"],correct:1},
-      {text:"ما اسم أقرب نجم إلى الأرض؟",options:["الشمس","الشعرى اليمانية","النجم القطبي","سيريوس"],correct:0},
-      {text:"كم يومًا في السنة العادية؟",options:["365","360","365","366"],correct:2}
-    ]
-  },
-  {
-    id:"nwa",
-    name:"أسئلة العصابة",
-    questions:[
-      {text:"مين البوس المذكور بقائمة القيادة؟",options:["كاسبر باتريونس","انزو سلفاتور","ايريك سلفاتور","باتريك كلارك"],correct:0},
-      {text:"اذكر اسم أحد الكوبوس.",options:["انزو سلفاتور","ستارك","باسل","فالكون"],correct:0},
-      {text:"اذكر اسم أحد الكوبوس.",options:["ايريك سلفاتور","معاذ","حودا","هيسوكا"],correct:0},
-      {text:"اذكر اسم أحد الكوبوس.",options:["باتريك كلارك","زعيتر","نايف","ريان"],correct:0},
-      {text:"مين العضو اللي شال تسعة بفايت البلس؟",options:["ستارك","باسل","معاذ","فالكون"],correct:1},
-      {text:"شو اسم أول مقر للعصابة ووين كان؟",options:["فاميليا جنوب","فاميليا غرب","فاميليا شرق","فاميليا شمال"],correct:0},
-      {text:"شو أبرز إنجاز حققته NWA؟",options:["الفوز على جميع عصابات ريسبكت","الفوز ببطولة فردية","افتتاح أول مقر","تغيير اسم العصابة"],correct:0}
-    ]
-  }
+const categoryData=[
+ {id:"general",name:"معلومات عامة",qs:[
+  ["ما عاصمة الأردن؟",["عمّان","إربد","العقبة","الزرقاء"],0],
+  ["ما أكبر كوكب في المجموعة الشمسية؟",["الأرض","المشتري","زحل","المريخ"],1],
+  ["كم عدد قارات العالم؟",["5","6","7","8"],2]]},
+ {id:"games",name:"الألعاب",qs:[
+  ["ما الشركة المطورة للعبة GTA V؟",["Rockstar Games","EA","Ubisoft","Valve"],0],
+  ["ما اسم عالم Minecraft الأساسي؟",["Overworld","Nether","End","Aether"],0],
+  ["في أي لعبة تظهر خريطة Erangel؟",["PUBG","Fortnite","Valorant","Apex"],0]]},
+ {id:"esports",name:"Esports",qs:[
+  ["كم لاعباً يبدأ به فريق كرة القدم داخل الملعب؟",["9","10","11","12"],2],
+  ["ما معنى MVP في المنافسات؟",["أكثر لاعب قيمة","أسرع لاعب","أفضل فريق","الحكم"],0],
+  ["أي لعبة تشتهر بنمط 5 ضد 5؟",["Valorant","Minecraft","The Sims","Fall Guys"],0]]},
+ {id:"sports",name:"رياضة",qs:[
+  ["كم شوطاً في مباراة كرة القدم؟",["شوط واحد","شوطان","3 أشواط","4 أشواط"],1],
+  ["كم حلقة في شعار الألعاب الأولمبية؟",["4","5","6","7"],1],
+  ["ما الرياضة التي يستخدم فيها المضرب والريشة؟",["التنس","الريشة الطائرة","الاسكواش","الجولف"],1]]},
+ {id:"culture",name:"ثقافة عامة",qs:[
+  ["ما اللغة الرسمية في البرازيل؟",["الإسبانية","البرتغالية","الإنجليزية","الفرنسية"],1],
+  ["ما الكوكب المعروف بالكوكب الأحمر؟",["الزهرة","عطارد","المريخ","نبتون"],2],
+  ["ما أسرع حيوان بري؟",["الأسد","الفهد","الحصان","النمر"],1]]},
+ {id:"nwa",name:"أسئلة العصابة NWA",qs:[
+  ["مين البوس المذكور بقائمة القيادة؟",["كاسبر باتريونس","انزو سلفاتور","ايريك سلفاتور","باتريك كلارك"],0],
+  ["مين العضو اللي شال تسعة بفايت البلس؟",["ستارك","باسل","معاذ","فالكون"],1],
+  ["شو اسم أول مقر للعصابة ووين كان؟",["فاميليا جنوب","فاميليا غرب","فاميليا شرق","فاميليا شمال"],0]]}
 ];
-
-const STORAGE_KEY = "jawlat-nwa-board-v2";
-const state = {players:[],activePlayer:"",used:[]};
-let activeQuestion = null;
-let questionAnswered = false;
-
-function safeLoad(){
-  try{
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    if(saved && Array.isArray(saved.players)){
-      state.players = saved.players.filter(p => p && typeof p.name === "string" && Number.isFinite(p.score));
-      state.activePlayer = typeof saved.activePlayer === "string" ? saved.activePlayer : "";
-      state.used = Array.isArray(saved.used) ? saved.used.filter(x => typeof x === "string") : [];
-    }
-  }catch(error){ console.warn("تعذر تحميل الحفظ المحلي", error); }
-}
-function save(){
-  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-  catch(error){ console.warn("تعذر حفظ بيانات الجولة", error); }
-}
-function esc(value){
-  return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const extraNwa=[
+ ["اذكر اسم أحد الكوبوس.",["انزو سلفاتور","ستارك","باسل","فالكون"],0],
+ ["اذكر اسم أحد الكوبوس.",["ايريك سلفاتور","معاذ","حودا","هيسوكا"],0],
+ ["اذكر اسم أحد الكوبوس.",["باتريك كلارك","زعيتر","نايف","ريان"],0],
+ ["شو أبرز إنجاز حققته NWA؟",["الفوز على جميع عصابات ريسبكت","الفوز ببطولة فردية","افتتاح أول مقر","تغيير اسم العصابة"],0]
+];
+const state={channel:"",selected:[],players:[],used:[],activeQuestion:null};
+const $=id=>document.getElementById(id);
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));window.scrollTo({top:0,behavior:"smooth"});}
+function save(){try{localStorage.setItem("nwa-journey-v1",JSON.stringify({players:state.players,used:state.used}));}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem("nwa-journey-v1")||"{}");if(Array.isArray(d.players))state.players=d.players;if(Array.isArray(d.used))state.used=d.used;}catch(e){}}
+function renderPicker(){
+ const host=$("categoryPicker");host.innerHTML="";
+ categoryData.forEach(cat=>{const b=document.createElement("button");b.type="button";b.className="cat"+(state.selected.includes(cat.id)?" selected":"");b.innerHTML=cat.name+"<small>3 أسئلة · 200 / 400 / 600</small>";b.addEventListener("click",()=>{if(state.selected.includes(cat.id))state.selected=state.selected.filter(x=>x!==cat.id);else if(state.selected.length<6)state.selected.push(cat.id);renderPicker();});host.appendChild(b);});
+ $("categoryCount").textContent="تم اختيار "+state.selected.length+" من 6";$("buildBoard").disabled=state.selected.length!==6;
 }
 function renderBoard(){
-  const board = document.getElementById("gameBoard");
-  board.innerHTML = "";
-  questionSets.forEach(set => {
-    const card = document.createElement("section");
-    card.className = "category";
-    const head = document.createElement("div");
-    head.className = "category-head";
-    head.innerHTML = "<strong>" + esc(set.name) + "</strong><span>" + set.questions.length + " سؤال</span>";
-    const grid = document.createElement("div");
-    grid.className = "question-grid";
-    set.questions.forEach((q,index) => {
-      const id = set.id + "-" + index;
-      const used = state.used.includes(id);
-      const points = set.id === "general" ? (Math.floor(index / 3) + 1) * 200 : (index + 1) * 200;
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "qtile";
-      button.disabled = used;
-      button.innerHTML = "<b>" + points + "</b><small>" + (used ? "تم اللعب" : "سؤال " + (index + 1)) + "</small>";
-      button.addEventListener("click", () => openQuestion(set,index,points,id));
-      grid.appendChild(button);
-    });
-    card.append(head,grid);
-    board.appendChild(card);
-  });
+ const host=$("board");host.innerHTML="";
+ state.selected.forEach(id=>{const cat=categoryData.find(c=>c.id===id);const col=document.createElement("div");col.className="board-col";const title=document.createElement("div");title.className="board-title";title.textContent=cat.name;col.appendChild(title);
+ [200,400,600].forEach((points,i)=>{const b=document.createElement("button");b.type="button";b.className="tile";const key=id+"-"+i;b.textContent=points;b.disabled=state.used.includes(key);b.addEventListener("click",()=>openQuestion(cat,i,points,key));col.appendChild(b);});host.appendChild(col);});
+ renderPeople();
 }
-function renderPlayers(){
-  const select = document.getElementById("activePlayer");
-  const list = document.getElementById("playersList");
-  const previous = state.activePlayer;
-  select.innerHTML = "";
-  if(!state.players.length){
-    select.innerHTML = '<option value="">لا يوجد لاعب بعد</option>';
-    state.activePlayer = "";
-    list.innerHTML = '<div class="empty">أضف أول متسابق لعرض الترتيب.</div>';
-    return;
-  }
-  state.players.sort((a,b) => b.score - a.score || a.name.localeCompare(b.name,"ar"));
-  state.players.forEach(player => {
-    const option = document.createElement("option");
-    option.value = player.name;
-    option.textContent = player.name;
-    select.appendChild(option);
-  });
-  state.activePlayer = state.players.some(p => p.name === previous) ? previous : state.players[0].name;
-  select.value = state.activePlayer;
-  list.innerHTML = state.players.map((player,index) =>
-    '<div class="player"><span>' + (index + 1) + '. ' + esc(player.name) + '</span><span class="points">' + player.score + ' نقطة</span></div>'
-  ).join("");
+function renderPeople(){
+ $("people").innerHTML=state.players.length?state.players.map(p=>'<div class="person"><strong>'+escapeHtml(p.name)+'</strong><em>'+p.score+' نقطة</em></div>').join(""):'<div class="empty">بانتظار دخول المشاركين للشات.</div>';
+ $("scores").innerHTML=state.players.length?[...state.players].sort((a,b)=>b.score-a.score).map((p,i)=>'<div class="score-row"><span>'+(i+1)+'. '+escapeHtml(p.name)+'</span><b>'+p.score+'</b></div>').join(""):'<div class="empty">الترتيب يظهر بعد دخول المشاركين.</div>';
 }
-function openQuestion(set,index,points,id){
-  if(!state.activePlayer){
-    alert("أضف متسابقاً أولاً حتى نحتسب النقاط.");
-    document.getElementById("playerName").focus();
-    return;
-  }
-  const q = set.questions[index];
-  activeQuestion = {set,index,points,id,q};
-  questionAnswered = false;
-  document.getElementById("modalCategory").textContent = set.name + " · سؤال " + (index + 1);
-  document.getElementById("modalPoints").textContent = points + " نقطة";
-  document.getElementById("modalQuestion").textContent = q.text;
-  document.getElementById("answerNote").textContent = "اختر إجابتك.";
-  document.getElementById("finishQuestion").hidden = true;
-  const answers = document.getElementById("modalAnswers");
-  answers.innerHTML = "";
-  q.options.forEach((option,optionIndex) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "answer";
-    button.textContent = option;
-    button.addEventListener("click", () => chooseAnswer(optionIndex));
-    answers.appendChild(button);
-  });
-  document.getElementById("questionModal").classList.add("show");
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function openQuestion(cat,i,points,key){
+ let q=cat.qs[i];if(cat.id==="nwa"&&i===2)q=cat.qs[2];
+ state.activeQuestion={cat,i,points,key,q,answered:false};
+ $("qCategory").textContent=cat.name;$("qValue").textContent=points+" نقطة";$("qText").textContent=q[0];$("qNote").textContent="الإجابة تكون من الشات. اختر إجابة في وضع المعاينة.";$("closeQuestion").hidden=true;
+ const answers=$("answers");answers.innerHTML="";
+ q[1].forEach((a,idx)=>{const b=document.createElement("button");b.className="answer";b.textContent=a;b.addEventListener("click",()=>answerQuestion(idx));answers.appendChild(b);});
+ $("questionModal").classList.add("show");
 }
-function chooseAnswer(optionIndex){
-  if(questionAnswered || !activeQuestion) return;
-  questionAnswered = true;
-  const q = activeQuestion.q;
-  const buttons = Array.from(document.querySelectorAll("#modalAnswers .answer"));
-  buttons.forEach((button,index) => {
-    button.disabled = true;
-    if(index === q.correct) button.classList.add("correct");
-    else if(index === optionIndex) button.classList.add("wrong");
-  });
-  if(optionIndex === q.correct){
-    const player = state.players.find(p => p.name === state.activePlayer);
-    if(player) player.score += activeQuestion.points;
-    document.getElementById("answerNote").textContent = "إجابة صحيحة! +" + activeQuestion.points + " نقطة لـ " + state.activePlayer + ".";
-  }else{
-    document.getElementById("answerNote").textContent = "إجابة غير صحيحة. الإجابة الصحيحة: " + q.options[q.correct] + ".";
-  }
-  state.used.push(activeQuestion.id);
-  save();
-  renderPlayers();
-  renderBoard();
-  document.getElementById("finishQuestion").hidden = false;
+function answerQuestion(idx){
+ const a=state.activeQuestion;if(!a||a.answered)return;a.answered=true;
+ const buttons=[...document.querySelectorAll(".answer")];buttons.forEach((b,i)=>{b.disabled=true;if(i===a.q[2])b.classList.add("correct");else if(i===idx)b.classList.add("wrong");});
+ if(idx===a.q[2]){$("qNote").textContent="إجابة صحيحة! تمت إضافة "+a.points+" نقطة للمشارك المحدد في قائمة الشات التجريبية.";}
+ else $("qNote").textContent="الإجابة الصحيحة: "+a.q[1][a.q[2]]+".";
+ state.used.push(a.key);save();renderBoard();$("closeQuestion").hidden=false;
 }
-function closeQuestion(){
-  document.getElementById("questionModal").classList.remove("show");
-  activeQuestion = null;
-}
-document.getElementById("finishQuestion").addEventListener("click",closeQuestion);
-document.getElementById("closeModal").addEventListener("click",closeQuestion);
-document.getElementById("questionModal").addEventListener("click",event => {
-  if(event.target.id === "questionModal" && !questionAnswered) closeQuestion();
-});
-document.getElementById("playerForm").addEventListener("submit",event => {
-  event.preventDefault();
-  const field = document.getElementById("playerName");
-  const name = field.value.trim();
-  if(!name) return;
-  const existing = state.players.find(p => p.name.toLocaleLowerCase() === name.toLocaleLowerCase());
-  if(existing){
-    state.activePlayer = existing.name;
-  }else{
-    state.players.push({name,score:0});
-    state.activePlayer = name;
-  }
-  field.value = "";
-  save();
-  renderPlayers();
-});
-document.getElementById("activePlayer").addEventListener("change",event => {
-  state.activePlayer = event.target.value;
-  save();
-});
-document.getElementById("resetBoard").addEventListener("click",() => {
-  if(!confirm("إعادة ضبط الجولة؟ سيتم فتح كل الأسئلة وتصفير نقاط المتسابقين.")) return;
-  state.used = [];
-  state.players.forEach(player => player.score = 0);
-  save();
-  renderPlayers();
-  renderBoard();
-});
-document.getElementById("channelForm").addEventListener("submit",event => {
-  event.preventDefault();
-  const field = document.getElementById("channel");
-  if(!field.reportValidity()) return;
-  const name = field.value.trim().replace(/^@/,"");
-  if(!name) return;
-  document.getElementById("channelName").textContent = "kick.com/" + name;
-  document.getElementById("channelHint").textContent = "تم إدخال اسم القناة للمعاينة فقط. الاتصال الفعلي غير مفعّل.";
-});
-safeLoad();
-renderPlayers();
-renderBoard();
-</script>
-</body>
-</html>
+$("closeQuestion").addEventListener("click",()=>{$("questionModal").classList.remove("show");state.activeQuestion=null;});
+$("startBtn").addEventListener("click",()=>showScreen("connect"));
+$("connectForm").addEventListener("submit",e=>{e.preventDefault();const n=$("channel").value.trim().replace(/^@/,"");if(!n)return;state.channel=n;$("channelBadge").textContent="kick.com/"+n;$("gameChannel").textContent="kick.com/"+n;$("headerStatus").textContent="معاينة القناة: "+n;renderPicker();showScreen("choose");});
+$("buildBoard").addEventListener("click",()=>{if(state.selected.length!==6)return;renderBoard();showScreen("game");});
+$("backCategories").addEventListener("click",()=>showScreen("choose"));
+$("participantForm").addEventListener("submit",e=>{e.preventDefault();const name=$("participantName").value.trim();if(!name)return;if(!state.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))state.players.push({name,score:0});$("participantName").value="";save();renderPeople();addChatMessage(name,"دخل الجولة");});
+function addChatMessage(name,msg){const el=document.createElement("div");el.className="chat-msg";const b=document.createElement("b");b.textContent=name;el.append(b,document.createTextNode(msg));$("chatLog").appendChild(el);$("chatLog").scrollTop=$("chatLog").scrollHeight;}
+$("chatForm").addEventListener("submit",e=>{e.preventDefault();const msg=$("chatText").value.trim();if(!msg)return;addChatMessage("مشارك",msg);$("chatText").value="";});
+load();renderPeople();
+</script></body></html>
