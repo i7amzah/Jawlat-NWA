@@ -1,0 +1,4 @@
+project_id = "jawlat-nwa"
+
+[functions.kick-webhook]
+verify_jwt = false
