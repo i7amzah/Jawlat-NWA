@@ -261,7 +261,8 @@ body.intro-active{overflow:hidden}
               <input class="input" id="kickUsername" name="kickUsername" placeholder="مثال: i7amZzah" autocomplete="off" maxlength="25" pattern="[A-Za-z0-9_]{1,25}" required>
               <button class="btn" type="submit">دخول وتجهيز القناة</button>
             </div>
-            <p class="form-note">اكتب يوزر KICK فقط. لا تحتاج إلى إنشاء حساب أو ربط KICK مسبقاً.</p>
+            <a class="btn btn-secondary" href="https://qpfevdytauxlerawiicm.supabase.co/functions/v1/kick-oauth-start" style="display:inline-flex;align-items:center;justify-content:center;margin-top:12px" rel="noopener">ربط حساب KICK وتفعيل الستريمر</a>
+            <p class="form-note">اكتب يوزر القناة لفتحها، ثم اربط حساب KICK لتأكيد ملكية القناة. إدخال الاسم وحده لا يفعّل استقبال الشات.</p>
             <div class="form-message" id="connectMessage" role="status"></div>
           </form>
           <div class="stream-preview">
@@ -334,6 +335,7 @@ body.intro-active{overflow:hidden}
       <input class="input" id="modalKickUsername" placeholder="اسم قناة KICK" maxlength="25" pattern="[A-Za-z0-9_]{1,25}" required>
       <button class="btn" type="submit">دخول وتجهيز القناة</button>
     </form>
+    <a class="btn btn-secondary" href="https://qpfevdytauxlerawiicm.supabase.co/functions/v1/kick-oauth-start" style="display:flex;align-items:center;justify-content:center;margin-top:10px" rel="noopener">ربط حساب KICK</a>
   </div>
 </div>
 
