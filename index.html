@@ -182,6 +182,8 @@ body.intro-active{overflow:hidden}
 
 
 .quiz-board{padding:18px}.quiz-intro{text-align:center;padding:8px 10px 18px}.quiz-intro .board-empty-mark{margin:0 auto 12px}.quiz-intro h3{font-size:14px;margin:0 0 6px}.quiz-intro p{font-size:10px;color:#87929b;margin:0}.quiz-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quiz-category{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:right;padding:13px 14px;border:1px solid #ffffff19;border-radius:8px;background:#ffffff06;color:#e7ebee;font-size:11px;font-weight:800}.quiz-category:hover{border-color:#c2c8ce88;background:#ffffff0d}.quiz-category small{color:#8e99a2;font-size:9px;font-weight:600}.quiz-play{border:1px solid #ffffff18;border-radius:9px;padding:17px;background:#090c0f}.quiz-topline{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#aab4bb;font-size:9px}.quiz-question{font-size:17px;line-height:1.9;margin:18px 0}.quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.quiz-option{min-height:48px;text-align:right;padding:11px 13px;border:1px solid #ffffff20;border-radius:8px;background:#ffffff06;color:#e9edef;font-size:11px}.quiz-option:hover:not(:disabled){border-color:#c2c8ce;background:#ffffff10}.quiz-option:disabled{cursor:default;opacity:1}.quiz-option.correct{border-color:#49bd78;background:#49bd781b;color:#a9edc2}.quiz-option.incorrect{border-color:#d66a6a;background:#d66a6a1b;color:#ffb7b7}.quiz-feedback{min-height:35px;padding:10px 0;color:#aab4bb;font-size:11px;line-height:1.8}.quiz-feedback.good{color:#75d99b}.quiz-feedback.bad{color:#ff9999}.quiz-controls{display:flex;justify-content:space-between;gap:8px}.quiz-controls .btn{min-width:110px}.quiz-scoreline{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap;margin-top:14px;padding:12px;border:1px solid #ffffff14;border-radius:8px;color:#9ba6ae;font-size:10px}.quiz-scoreline b{color:#f1f3f5;margin-right:4px}.quiz-play[hidden]{display:none}@media(max-width:600px){.quiz-board{padding:12px}.quiz-categories,.quiz-options{grid-template-columns:1fr}.quiz-question{font-size:14px}}
+
+.quiz-start-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;padding-top:13px;border-top:1px solid #ffffff14}.quiz-start-row span{font-size:10px;color:#9aa5ad}.quiz-start-row .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}.quiz-category.selected{border-color:#c2c8ce;background:#c2c8ce18;box-shadow:inset -3px 0 0 #c2c8ce}.quiz-image-wrap{display:flex;justify-content:center;align-items:center;margin:15px auto 10px;padding:14px;border:1px solid #ffffff18;border-radius:10px;background:#fff;max-width:360px;min-height:125px}.quiz-image-wrap img{display:block;max-width:100%;width:280px;max-height:180px;object-fit:contain}.quiz-image-wrap[hidden]{display:none}@media(max-width:600px){.quiz-start-row{align-items:stretch;flex-direction:column}.quiz-start-row .btn{width:100%}.quiz-image-wrap{min-height:100px}.quiz-image-wrap img{width:230px}}
 </style>
 </head>
 <body class="intro-active">
@@ -296,14 +298,16 @@ body.intro-active{overflow:hidden}
         <div class="card board-card">
           <div class="board-toolbar"><strong>لوحة الأسئلة</strong><span>تظهر الفئات وقيم الأسئلة هنا</span></div>
           <div class="quiz-board" id="quizBoard">
-            <div class="quiz-intro"><span class="board-empty-mark">▦</span><h3>اختر فئة وابدأ التحدّي</h3><p>اختر من الفئات العشر، ثم أجب عن السؤال لتحصل على نقاطك.</p></div>
+            <div class="quiz-intro" id="quizIntro"><span class="board-empty-mark">▦</span><h3>جهّز فعاليتك</h3><p>حدد فئة واحدة أو أكثر، ثم اضغط «ابدأ الفعالية» لبدء الأسئلة.</p></div>
             <div class="quiz-categories" id="quizCategories"></div>
+            <div class="quiz-start-row"><span id="quizSelectedCount">لم يتم اختيار فئات</span><button class="btn" id="quizStart" type="button" disabled>ابدأ الفعالية</button></div>
             <div class="quiz-play" id="quizPlay" hidden>
               <div class="quiz-topline"><span id="quizCategoryLabel">الفئة</span><span id="quizProgress">السؤال 1</span><span id="quizPoints">100 نقطة</span></div>
+              <div id="quizImageWrap" class="quiz-image-wrap" hidden><img id="quizImage" alt="" loading="lazy"></div>
               <h3 class="quiz-question" id="quizQuestion"></h3>
               <div class="quiz-options" id="quizOptions"></div>
               <div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></div>
-              <div class="quiz-controls"><button class="btn btn-secondary" id="quizBack" type="button">الفئات</button><button class="btn" id="quizNext" type="button" disabled>السؤال التالي</button></div>
+              <div class="quiz-controls"><button class="btn btn-secondary" id="quizBack" type="button">العودة للفئات</button><button class="btn" id="quizNext" type="button" disabled>السؤال التالي</button></div>
             </div>
             <div class="quiz-scoreline"><span>إجابات صحيحة: <b id="quizCorrect">0</b></span><span>إجابات خاطئة: <b id="quizWrong">0</b></span><span>النقاط: <b id="quizScore">0</b></span></div>
           </div>
@@ -439,11 +443,12 @@ body.intro-active{overflow:hidden}
     });
   });
 
-  // NWA quiz: local practice board with instant right/wrong feedback.
+  // NWA quiz: choose categories first, then explicitly start the event.
   const bank = window.NWA_QUESTION_BANK || {};
   const categoriesBox = $("quizCategories");
   const playBox = $("quizPlay");
   const feedbackBox = $("quizFeedback");
+  const selectedCategories = new Set();
   let activeCategory = "";
   let activeQuestions = [];
   let questionIndex = 0;
@@ -454,39 +459,72 @@ body.intro-active{overflow:hidden}
     $("quizWrong").textContent=wrongCount;
     $("quizScore").textContent=score;
   }
+  function updateSelectedCount(){
+    $("quizSelectedCount").textContent=selectedCategories.size ? "الفئات المحددة: "+selectedCategories.size : "لم يتم اختيار فئات";
+    $("quizStart").disabled=selectedCategories.size===0;
+  }
   function showCategories(){
     playBox.hidden=true;
     categoriesBox.hidden=false;
+    $("quizIntro").hidden=false;
+    document.querySelector(".quiz-start-row").hidden=false;
     categoriesBox.innerHTML="";
     Object.entries(bank).forEach(([name,items])=>{
       const button=document.createElement("button");
-      button.type="button";button.className="quiz-category";
+      button.type="button";button.className="quiz-category"+(selectedCategories.has(name)?" selected":"");
       const title=document.createElement("span");title.textContent=name;
       const count=document.createElement("small");count.textContent=items.length+" سؤال";
       button.append(title,count);
-      button.addEventListener("click",()=>startCategory(name));
+      button.setAttribute("aria-pressed",String(selectedCategories.has(name)));
+      button.addEventListener("click",()=>{
+        if(selectedCategories.has(name))selectedCategories.delete(name);else selectedCategories.add(name);
+        button.classList.toggle("selected",selectedCategories.has(name));
+        button.setAttribute("aria-pressed",String(selectedCategories.has(name)));
+        updateSelectedCount();
+      });
       categoriesBox.append(button);
     });
+    updateSelectedCount();
   }
-  function startCategory(name){
-    activeCategory=name;
-    activeQuestions=[...(bank[name]||[])].sort(()=>Math.random()-.5);
-    questionIndex=0;
-    categoriesBox.hidden=true;playBox.hidden=false;
+  function startEvent(){
+    if(!selectedCategories.size)return;
+    activeQuestions=[];
+    selectedCategories.forEach(name=>{
+      (bank[name]||[]).forEach(item=>activeQuestions.push({...item,category:name}));
+    });
+    activeQuestions.sort(()=>Math.random()-.5);
+    questionIndex=0;correctCount=0;wrongCount=0;score=0;
+    updateQuizScore();
+    categoriesBox.hidden=true;
+    $("quizIntro").hidden=true;
+    document.querySelector(".quiz-start-row").hidden=true;
+    playBox.hidden=false;
     showQuestion();
   }
   function showQuestion(){
     answered=false;
     const item=activeQuestions[questionIndex];
-    if(!item){$("quizQuestion").textContent="انتهت أسئلة هذه الفئة!";$("quizOptions").innerHTML="";feedbackBox.textContent="يمكنك الرجوع واختيار فئة أخرى."; $("quizNext").disabled=true;return;}
+    if(!item)return;
+    activeCategory=item.category;
     $("quizCategoryLabel").textContent=activeCategory;
     $("quizProgress").textContent="السؤال "+(questionIndex+1)+" من "+activeQuestions.length;
     $("quizPoints").textContent=item.points+" نقطة";
     $("quizQuestion").textContent=item.question;
     $("quizOptions").innerHTML="";
+    const imageWrap=$("quizImageWrap");
+    if(item.image){
+      $("quizImage").src=item.image;
+      $("quizImage").alt=item.imageAlt||"صورة توضيحية للسؤال";
+      imageWrap.hidden=false;
+    }else{
+      $("quizImage").removeAttribute("src");
+      $("quizImage").alt="";
+      imageWrap.hidden=true;
+    }
     feedbackBox.textContent="";
     feedbackBox.className="quiz-feedback";
     $("quizNext").disabled=true;
+    $("quizNext").textContent="السؤال التالي";
     item.options.forEach(option=>{
       const button=document.createElement("button");
       button.type="button";button.className="quiz-option";button.textContent=option;
@@ -513,17 +551,19 @@ body.intro-active{overflow:hidden}
     }
     updateQuizScore();
     $("quizNext").disabled=false;
-    $("quizNext").textContent=questionIndex===activeQuestions.length-1?"إنهاء الفئة":"السؤال التالي";
+    $("quizNext").textContent=questionIndex===activeQuestions.length-1?"إنهاء الفعالية":"السؤال التالي";
   }
+  $("quizStart").addEventListener("click",startEvent);
   $("quizNext").addEventListener("click",()=>{
     if(!answered)return;
     questionIndex++;
     if(questionIndex>=activeQuestions.length){
-      $("quizQuestion").textContent="أكملت فئة "+activeCategory;
+      $("quizQuestion").textContent="انتهت الفعالية!";
       $("quizOptions").innerHTML="";
-      feedbackBox.textContent="نتيجتك: "+correctCount+" صحيحة، "+wrongCount+" خاطئة، ومجموع "+score+" نقطة.";
+      $("quizImageWrap").hidden=true;
+      feedbackBox.textContent="النتيجة: "+correctCount+" صحيحة، "+wrongCount+" خاطئة، ومجموع "+score+" نقطة.";
       $("quizNext").disabled=true;
-      $("quizNext").textContent="انتهت الفئة";
+      $("quizNext").textContent="اكتملت الفعالية";
       return;
     }
     showQuestion();
