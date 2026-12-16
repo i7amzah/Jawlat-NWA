@@ -124,7 +124,58 @@ Deno.serve(async (req) => {
       }, { onConflict: "kick_user_id" });
     if (tokenError) throw tokenError;
 
-    return page("تم ربط حساب KICK بنجاح", "تم التحقق من حسابك وحفظ بيانات التفويض بشكل آمن على الخادم. ربط أحداث الشات والاشتراكات هو الخطوة التالية.", true);
+    // Create the webhook subscriptions for this authenticated channel.
+    // With a user access token, Kick infers the broadcaster from the token.
+    const requiredEvents = [
+      { name: "chat.message.sent", version: 1 },
+      { name: "livestream.status.updated", version: 1 },
+    ];
+    const subscriptionResponse = await fetch("https://api.kick.com/public/v1/events/subscriptions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${tokenData.access_token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ method: "webhook", events: requiredEvents }),
+    });
+    const subscriptionText = await subscriptionResponse.text();
+    let subscriptionData: Record<string, unknown> = {};
+    try {
+      subscriptionData = JSON.parse(subscriptionText);
+    } catch {
+      // Keep the response status for the diagnostic message below.
+    }
+
+    if (!subscriptionResponse.ok) {
+      console.error("KICK event subscription request failed:", subscriptionResponse.status, subscriptionText);
+      return page(
+        "تم ربط الحساب لكن الاشتراك لم يكتمل",
+        `تم حفظ الحساب، لكن KICK رفض إنشاء اشتراكات الأحداث (HTTP ${subscriptionResponse.status}). تأكد من تفعيل Webhooks ووضع رابط webhook الصحيح في إعدادات تطبيق KICK، ثم أعد محاولة الربط.`,
+      );
+    }
+
+    const subscriptionResults = Array.isArray(subscriptionData.data)
+      ? subscriptionData.data as Array<Record<string, unknown>>
+      : [];
+    const successfulNames = new Set(
+      subscriptionResults
+        .filter((item) => typeof item.subscription_id === "string" && !item.error)
+        .map((item) => item.name)
+        .filter((name): name is string => typeof name === "string"),
+    );
+    const missingEvents = requiredEvents
+      .filter((event) => !successfulNames.has(event.name))
+      .map((event) => event.name);
+
+    if (missingEvents.length > 0) {
+      console.error("KICK event subscriptions incomplete:", JSON.stringify(subscriptionResults));
+      return page(
+        "تم ربط الحساب لكن الاشتراكات غير مكتملة",
+        `تم حفظ الحساب، لكن لم نتأكد من تفعيل الأحداث التالية: ${missingEvents.join("، ")}. راجع إعدادات Webhooks في تطبيق KICK ثم أعد محاولة الربط.`,
+      );
+    }
+
+    return page("تم ربط حساب KICK بنجاح", "تم حفظ الحساب وتفعيل استقبال رسائل الشات وتحديث حالة البث بنجاح.", true);
   } catch (error) {
     console.error("Kick OAuth callback failed:", error instanceof Error ? error.message : "Unknown error");
     return page("حدث خطأ أثناء الربط", "تعذّر إكمال الربط من الخادم. راجع إعدادات Supabase وأعد المحاولة.");
